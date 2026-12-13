@@ -1,0 +1,9 @@
+.git
+.github
+.assetsignore
+wrangler.jsonc
+wrangler.toml
+firestore.rules
+README.md
+node_modules
+public
