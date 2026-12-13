@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Piquant d'ici — les sauces piquantes près de chez vous</title>
-<meta name="claude:search" content="Répertoire de sauces piquantes canadiennes (La Pimenterie, Firebarns, Heartbeat) avec des pastilles de goût colorées, un niveau de piquant, des notes données par les visiteurs connectés avec Google ou Facebook et la liste des détaillants qui les vendent par région. Le visiteur choisit sa région, filtre par pastilles et par piquant, puis voit où acheter. Une section explique le futur modèle de commande en ligne où le fabricant livre. Style affiche illustrée rouge piment et jaune.">
+<meta name="claude:search" content="Répertoire de sauces de producteurs canadiens : sauces piquantes, sauces BBQ, srirachas, chili crisps et moutardes, avec des pastilles de goût colorées, un niveau de piquant, des notes données par les visiteurs connectés et la liste des détaillants par région. Le visiteur filtre par type, pastilles, piquant ou fabricant, puis voit où acheter. Style affiche illustrée rouge piment et jaune.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -65,17 +65,17 @@ header nav a:hover{text-decoration:underline}
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <h1>Les sauces piquantes d'ici, et où les trouver.</h1>
-      <p>Choisissez vos pastilles de goût, voyez ce qu'en pensent les autres amateurs, puis le détaillant qui la vend dans votre région.</p>
+      <h1>Les sauces d'ici, et où les trouver.</h1>
+      <p>Sauces piquantes, BBQ, chili crisps et moutardes de producteurs canadiens. Choisissez vos pastilles de goût, voyez ce qu'en pensent les autres amateurs, puis où acheter dans votre région.</p>
       <div class="loc">
         <label for="area">Votre région</label>
         <select id="area"></select>
         <a href="#sauces">Voir les sauces</a>
       </div>
       <div class="kpis">
-        <div><b id="kSauces">–</b><span>sauces offertes dans votre région</span></div>
-        <div><b id="kMakers">–</b><span>fabricants canadiens</span></div>
-        <div><b id="kShops">–</b><span>détaillants</span></div>
+        <div><b id="kSauces">–</b><span>sauces répertoriées</span></div>
+        <div><b id="kMakers">–</b><span>fabricants dans 5 provinces</span></div>
+        <div><b id="kShops">–</b><span>détaillants dans votre région</span></div>
       </div>
     </div>
     <svg id="heroArt" viewBox="0 0 520 360" role="img" aria-label="Une bouteille de sauce piquante entourée de pastilles de goût colorées"></svg>
@@ -105,6 +105,7 @@ header nav a:hover{text-decoration:underline}
 .card .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{font-size:21px}
 .by{font-size:14px;color:var(--mute);margin-top:-4px}
+.cat{align-self:flex-start;font-size:12px;font-weight:700;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:1px 10px}
 .card p{margin:0;font-size:15px}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .heat{font-size:14px;color:var(--mute)}
@@ -120,10 +121,11 @@ header nav a:hover{text-decoration:underline}
   <div class="wrap">
     <div class="head">
       <h2>Les sauces</h2>
-      <p class="note">Sauces, descriptions et détaillants tirés des fiches publiques des fabricants et des détaillants. Les pastilles et les piquants marqués « estimé » sont mes propositions, à faire valider par chaque fabricant.</p>
+      <p class="note"><b id="count"></b> · Sauces, descriptions et détaillants tirés de sources publiques (sites des fabricants et des détaillants, médias). Les pastilles et les piquants marqués « estimé » sont des propositions, à faire valider par chaque fabricant. Les piquants notés « x/10 » ou « x/12 » viennent du fabricant.</p>
     </div>
     <div class="filters">
       <input type="search" id="q" placeholder="Chercher une sauce, un piment, un fabricant…" aria-label="Rechercher">
+      <select id="cat" aria-label="Type de sauce"></select>
       <select id="maker" aria-label="Fabricant"></select>
       <select id="heat" aria-label="Piquant">
         <option value="0">Tous les piquants</option>
@@ -228,7 +230,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 dialog{border:0;border-radius:20px;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#000a}
 .dtop{display:flex;gap:16px;align-items:center;padding:20px;color:#fff8ec}
-.dtop>svg{height:100px;width:auto;flex:none}
+.dtop>svg{height:100px;width:46px;flex:none}
+.dtop>svg path{stroke:#fff8ec;stroke-width:2.5}
 .dtop h3{font-size:26px}
 .dtop .by{color:#fff8ec;opacity:.85;margin:4px 0 0}
 .x{margin-left:auto;align-self:flex-start;background:none;border:0;color:#fff8ec;font-size:30px;width:44px;height:44px;cursor:pointer}
@@ -286,51 +289,216 @@ const tastes={
     i:'<path d="M12 3l2.4 5.8 6.1.5-4.7 4 1.5 6.2L12 16.3l-5.3 3.2 1.5-6.2-4.7-4 6.1-.5z"/><circle cx="12" cy="11.5" r="1.2"/>'},
 };
 const ico=(k,s,title)=>`<span class="ic" style="width:${s}px;height:${s}px;background:${tastes[k].c}"${title?` title="${tastes[k].n}"`:''} aria-hidden="true"><svg viewBox="0 0 24 24" stroke="${tastes[k].k||'#fff8ec'}">${tastes[k].i}</svg></span>`;
-const regions=[{id:'qc',n:'Québec'},{id:'on',n:'Ontario'},{id:'ca',n:'Ailleurs au Canada'},{id:'all',n:'Toutes les régions'}];
-/* détaillants : r = régions desservies, w = en ligne */
-const shops=[
-  {id:'metro',n:'Metro',k:'Épicerie',r:['qc','on'],m:['Firebarns']},
-  {id:'iga',n:'IGA',k:'Épicerie',r:['qc'],m:['Firebarns']},
-  {id:'maxi',n:'Maxi',k:'Épicerie',r:['qc'],m:['Firebarns']},
-  {id:'sobeys',n:'Sobeys',k:'Épicerie',r:['on','ca'],m:['Firebarns']},
-  {id:'voila',n:'Voilà par IGA / Sobeys',k:'Épicerie en ligne',r:['qc','on','ca'],w:1,u:'https://voila.ca/products/firebarns-hot-sauce-original-200-ml/1343872EA',m:['Firebarns']},
-  {id:'fbweb',n:'Boutique Firebarns',k:'Boutique du fabricant',r:['qc','on','ca'],w:1,u:'https://firebarns.com',m:['Firebarns']},
-  {id:'costco',n:'Costco Canada',k:'Entrepôt · coffret de 8',r:['qc','on','ca'],u:'https://www.costco.ca/p/-/heartbeat-hot-sauce-variety-pack-8-177-ml/4000237739',m:['Heartbeat']},
-  {id:'wholefoods',n:'Whole Foods Market',k:'Épicerie',r:['on','ca'],m:['Heartbeat']},
-  {id:'well',n:'Well.ca',k:'En ligne',r:['qc','on','ca'],w:1,u:'https://well.ca/brand/la-pimenterie.html',m:['Heartbeat','La Pimenterie']},
-  {id:'chilly',n:'Chilly Chiles',k:'Boutique de sauces piquantes',r:['qc','on','ca'],w:1,u:'https://chillychiles.com',m:['La Pimenterie','Heartbeat']},
-  {id:'bbqco',n:'BBQ & Co',k:'Boutique BBQ',r:['qc','on','ca'],w:1,u:'https://bbqandco.com/collections/la-pimenterie',m:['La Pimenterie']},
-  {id:'origine',n:'Origine QC',k:'Produits du Québec',r:['qc','on','ca'],w:1,u:'https://origineqc.ca/en/collections/la-pimenterie',m:['La Pimenterie']},
-  {id:'allard',n:'Eugène Allard',k:'Boutique gourmande',r:['qc'],u:'https://eugeneallard.com/en/products/sauce-piquante-calypso-148-ml-la-pimenterie',m:['La Pimenterie']},
-  {id:'gourmande',n:'Gourmande Boutique',k:'Boutique gourmande',r:['qc'],u:'https://gourmandeboutique.com/en/products/sauce-piquante-royal-bourbon',m:['La Pimenterie']},
-];
+const regions=[{id:"qc",n:"Québec"},{id:"on",n:"Ontario"},{id:"ouest",n:"Ouest canadien"},{id:"atl",n:"Provinces atlantiques"},{id:"all",n:"Tout le Canada"}];
+const ALL=["qc","on","ouest","atl"];
+const cats={piquante:"Sauce piquante",bbq:"Sauce BBQ",chili:"Sriracha, chili crisp et huiles",speciale:"Moutardes et sauces spéciales"};
+/* fabricants : w = ville, pv = province, c = couleur, u = site (vu dans des sources publiques) */
 const makers={
-  'La Pimenterie':{w:'Montréal (Rosemont), Québec',c:'#c8231b'},
-  'Firebarns':{w:'Québec',c:'#e8601c'},
-  'Heartbeat':{w:'Thunder Bay, Ontario',c:'#8a1538'},
+  "La Pimenterie":{w:"Montréal",pv:"QC",c:"#c8231b"},
+  "Firebarns":{w:"Lévis",pv:"QC",c:"#e8601c",u:"https://firebarns.com"},
+  "Britannia Mills":{w:"Chaudière-Appalaches",pv:"QC",c:"#7a3b8f",u:"https://britanniamills.com"},
+  "Piko Peppers":{w:"Montréal",pv:"QC",c:"#d94f1e",u:"https://microsauceriepikopeppers.com"},
+  "Smoke Show":{w:"Montréal",pv:"QC",c:"#2f6b3a",u:"https://smokeshowsauce.com"},
+  "Mark's Hot Sauce":{w:"Montréal",pv:"QC",c:"#a8321c"},
+  "Pat BBQ":{w:"Cacouna",pv:"QC",c:"#5a2a1a"},
+  "Joe Beef":{w:"Montréal",pv:"QC",c:"#3b2a20"},
+  "Au Pied de Cochon":{w:"Montréal",pv:"QC",c:"#8c1d2c"},
+  "St-Zacharie":{w:"Québec",pv:"QC",c:"#9a5a14"},
+  "Heartbeat":{w:"Thunder Bay",pv:"ON",c:"#8a1538",u:"https://heartbeathotsauce.com"},
+  "Dawson's":{w:"Hamilton",pv:"ON",c:"#b5121b"},
+  "Pepper North":{w:"Oshawa",pv:"ON",c:"#1f3f7a",u:"https://peppernorth.com"},
+  "Top Shelf Canada":{w:"Sarnia",pv:"ON",c:"#b8321e"},
+  "Kozlik's":{w:"Toronto",pv:"ON",c:"#c79a12",u:"https://www.kozliks.com"},
+  "Abokichi":{w:"Toronto",pv:"ON",c:"#b3261e",u:"https://www.abokichi.com"},
+  "Super Magic Taste":{w:"Toronto",pv:"ON",c:"#c0392b",u:"https://supermagictaste.com"},
+  "Gladstone":{w:"Langley",pv:"BC",c:"#22313f"},
+  "Holy Duck":{w:"Vancouver",pv:"BC",c:"#a5281b",u:"https://holyduckchili.shop"},
+  "Sriracha Revolver":{w:"Vancouver",pv:"BC",c:"#d0392b",u:"https://www.sriracharevolver.com"},
+  "House of Q":{w:"Vernon",pv:"BC",c:"#6e1410"},
+  "Vancouver Island Hot Sauce":{w:"Nanoose Bay",pv:"BC",c:"#2e5e6e"},
+  "Island Chef Pepper Co.":{w:"Île de Vancouver",pv:"BC",c:"#c4451c"},
+  "Cattle Boyz":{w:"Okotoks",pv:"AB",c:"#4a2c17",u:"https://www.cattleboyz.com"},
+  "Jordan Ridge":{w:"Black Diamond",pv:"AB",c:"#7a4a1e"},
+  "Prairie Hill Farms":{w:"Picture Butte",pv:"AB",c:"#3a2a6e"},
+  "Maritime Madness":{w:"Montague",pv:"PE",c:"#1f5f8b",u:"https://maritimemadness.com"},
 };
-/* h = piquant sur 5 ; e = piquant estimé ; d = description résumée des fiches publiques */
-const sauces=[
-  {id:'pim-royal',n:'Royal Bourbon',p:'La Pimenterie',pep:'Habanero chocolat',d:'Habanero chocolat, bourbon, dattes, cacao et épices. Profonde et complexe.',h:4,t:['epice','sucre']},
-  {id:'pim-calypso',n:'Calypso',p:'La Pimenterie',pep:'Aji lemon, scotch bonnet',d:'Ananas, gingembre et lime avec la chaleur des aji lemon et scotch bonnet.',h:3,e:1,t:['fruite','acide']},
-  {id:'pim-bollywood',n:'Bollywood',p:'La Pimenterie',pep:'Piments forts',d:'Épices au cari et noix de coco râpée.',h:2,e:1,t:['epice','sucre']},
-  {id:'pim-kimchi',n:'Kimchi Bomb',p:'La Pimenterie',pep:'Piment thaï',d:'Inspirée du kimchi : piment thaï, sirop d\'érable, ail et périlla.',h:3,e:1,t:['ferment','sucre']},
-  {id:'pim-bonmatin',n:'Bon Matin',p:'La Pimenterie',pep:'Piments forts',d:'Une sauce piquante au café, pensée pour le déjeuner.',h:2,e:1,t:['fume']},
-  {id:'fb-rhum',n:'Rhum Chipotle',p:'Firebarns',pep:'Chipotle',d:'Légèrement fumée et sucrée par le rhum. Pour les plats mexicains et les grillades.',h:2,e:1,t:['fume','sucre']},
-  {id:'fb-tequila',n:'Tequila Lime',p:'Firebarns',pep:'Piments forts',d:'Tequila et lime, pour les fruits de mer et les plats mexicains.',h:2,e:1,t:['acide','herbace']},
-  {id:'fb-scotch',n:'Scotch Bonnet',p:'Firebarns',pep:'Scotch bonnet',d:'Mélange acidulé, une touche de citron, puis la chaleur du scotch bonnet.',h:3,e:1,t:['acide','fruite']},
-  {id:'fb-sriracha',n:'Sriracha',p:'Firebarns',pep:'Jalapeño rouge',d:'Jalapeño rouge vieilli en fût, ail. Douce, pour les plats asiatiques et la mayo épicée.',h:1,t:['ferment']},
-  {id:'fb-buffalo',n:'Buffalo crémeuse',p:'Firebarns',pep:'Cayenne',d:'Cayenne et huile beurrée, finale onctueuse. Faite pour les ailes de poulet.',h:2,e:1,t:['acide']},
-  {id:'fb-southwest',n:'BBQ Southwest',p:'Firebarns',pep:'Chipotle',d:'Sauce BBQ à la bière noire et au chipotle, légèrement piquante et amère.',h:1,e:1,t:['bbq','fume']},
-  {id:'hb-red',n:'Red Habanero',p:'Heartbeat',pep:'Habanero rouge',d:'Poivron, habanero rouge, ail et lime. Leur sauce de base, polyvalente.',h:3,t:['acide','sucre']},
-  {id:'hb-jalapeno',n:'Jalapeño',p:'Heartbeat',pep:'Jalapeño, serrano',d:'Jalapeño, serrano, lime et coriandre.',h:2,t:['herbace','acide']},
-  {id:'hb-blueberry',n:'Blueberry Habanero',p:'Heartbeat',pep:'Habanero',d:'Habanero fermenté et bleuets, avec une ale aux bleuets d\'une brasserie ontarienne. Contient du gluten.',h:2,t:['fruite','ferment']},
-  {id:'hb-dill',n:'Dill Pickle Serrano',p:'Heartbeat',pep:'Serrano',d:'Le goût d\'un cornichon à l\'aneth bien aillé, avec un peu de piquant.',h:1,t:['acide','herbace']},
-  {id:'hb-mango',n:'Caribbean Mango Habanero',p:'Heartbeat',pep:'Habanero',d:'Sauce tropicale où la mangue domine. Piquant moyen.',h:3,t:['fruite','sucre']},
-  {id:'hb-inflames',n:'In Flames',p:'Heartbeat',pep:'Habanero rouge',d:'Leur habanero rouge, avec le piquant monté d\'un cran.',h:4,t:['acide']},
-  {id:'hb-meshuggah',n:'Meshuggah',p:'Heartbeat',pep:'Naga, scorpion',d:'Garam masala, gingembre, curcuma et ail grillé, avec naga et scorpion. Très forte.',h:5,e:1,t:['epice']},
+/* détaillants : r = régions desservies ; w = en ligne ; m = marques tenues selon des sources publiques */
+const shops=[
+  {id:"metro",n:"Metro",k:"Épicerie",r:["qc","on"],m:["Firebarns","Kozlik's","Top Shelf Canada"]},
+  {id:"iga",n:"IGA",k:"Épicerie",r:["qc"],m:["Firebarns","Heartbeat","Pat BBQ"]},
+  {id:"maxi",n:"Maxi",k:"Épicerie",r:["qc"],m:["Firebarns"]},
+  {id:"sobeys",n:"Sobeys",k:"Épicerie",r:["on","ouest","atl"],m:["Firebarns","Maritime Madness"]},
+  {id:"voila",n:"Voilà (IGA / Sobeys en ligne)",k:"Épicerie en ligne",r:ALL,w:1,u:"https://voila.ca",m:["Firebarns","Heartbeat","Pat BBQ","Pepper North","Cattle Boyz"]},
+  {id:"costco",n:"Costco",k:"Entrepôt",r:ALL,u:"https://www.costco.ca",m:["Heartbeat"]},
+  {id:"wholefoods",n:"Whole Foods Market",k:"Épicerie",r:["on","ouest"],m:["Heartbeat"]},
+  {id:"pricesmart",n:"PriceSmart Foods",k:"Épicerie",r:["ouest"],m:["Cattle Boyz"]},
+  {id:"magasingeneral",n:"Magasin Général",k:"Boutique, Vieux-Port de Montréal",r:["qc"],u:"https://www.magasingeneralmtl.com/collections/sauce-piquante",m:["La Pimenterie","Britannia Mills","Piko Peppers","St-Zacharie"]},
+  {id:"signelocal",n:"Signé Local",k:"Boutique de produits québécois",r:["qc"],u:"https://www.signelocal.com/en/collections/marks-hot-sauce",m:["Mark's Hot Sauce"]},
+  {id:"allard",n:"Eugène Allard",k:"Boutique gourmande",r:["qc"],u:"https://eugeneallard.com",m:["La Pimenterie"]},
+  {id:"gourmande",n:"Gourmande Boutique",k:"Boutique gourmande",r:["qc"],u:"https://gourmandeboutique.com",m:["La Pimenterie"]},
+  {id:"kozshop",n:"Boutique Kozlik's, St. Lawrence Market",k:"Boutique du fabricant, Toronto",r:["on"],m:["Kozlik's"]},
+  {id:"dawshop",n:"Boutique Dawson's",k:"Boutique du fabricant, Hamilton",r:["on"],m:["Dawson's"]},
+  {id:"makerhouse",n:"Makerhouse",k:"Boutique, Ottawa",r:["on"],u:"https://makerhouse.com/collections/hot-sauces",m:["Maritime Madness"]},
+  {id:"bbqgalore",n:"Barbecues Galore",k:"Boutique BBQ",r:ALL,w:1,u:"https://barbecuesgalore.ca/collections/sauces-spices-made-in-canada",m:["House of Q"]},
+  {id:"gourmetwh",n:"The Gourmet Warehouse",k:"Boutique, Vancouver",r:["ouest"],u:"https://gourmetwarehouse.ca",m:["Heartbeat","Piko Peppers","House of Q"]},
+  {id:"gardenworks",n:"GardenWorks",k:"Jardineries (10 en C.-B.)",r:["ouest"],u:"https://www.gardenworks.ca/product/sriracha-revolver",m:["Sriracha Revolver"]},
+  {id:"luxebbq",n:"Luxe BBQ",k:"Boutique BBQ, Winnipeg",r:["ouest"],u:"https://luxebbq.ca",m:["Pepper North","Top Shelf Canada","House of Q","Sriracha Revolver"]},
+  {id:"mmshops",n:"Boutiques Maritime Madness",k:"Montague et Charlottetown",r:["atl"],u:"https://maritimemadness.com",m:["Maritime Madness"]},
+  {id:"well",n:"Well.ca",k:"En ligne",r:ALL,w:1,u:"https://well.ca",m:["Heartbeat","La Pimenterie","Pepper North","Kozlik's","Joe Beef","Au Pied de Cochon"]},
+  {id:"chilly",n:"Chilly Chiles",k:"Boutique de sauces piquantes",r:ALL,w:1,u:"https://chillychiles.com",m:["La Pimenterie","Heartbeat","Dawson's","Piko Peppers","Mark's Hot Sauce","Maritime Madness"]},
+  {id:"bbqco",n:"BBQ & Co",k:"Boutique BBQ",r:ALL,w:1,u:"https://bbqandco.com/collections/la-pimenterie",m:["La Pimenterie"]},
+  {id:"origine",n:"Origine QC",k:"Produits du Québec",r:ALL,w:1,u:"https://origineqc.ca",m:["La Pimenterie"]},
 ];
-/* Heartbeat note sur 10 : jalapeño 4, red habanero 5, blueberry 3, dill 2, in flames 7 → ramené sur 5 */
+/* sauces : c = catégorie ; h = piquant sur 5 ; e = piquant estimé ; t = pastilles ; d = résumé des fiches publiques */
+const sauces=[
+  /* ---- La Pimenterie ---- */
+  {id:"pim-royal",n:"Royal Bourbon",p:"La Pimenterie",c:"piquante",pep:"Habanero chocolat",d:"Habanero chocolat, bourbon, dattes, cacao et épices. Profonde et complexe.",h:4,t:["epice","sucre"]},
+  {id:"pim-calypso",n:"Calypso",p:"La Pimenterie",c:"piquante",pep:"Aji lemon, scotch bonnet",d:"Ananas, gingembre et lime avec la chaleur des aji lemon et scotch bonnet.",h:3,e:1,t:["fruite","acide"]},
+  {id:"pim-bollywood",n:"Bollywood",p:"La Pimenterie",c:"piquante",pep:"Habanero",d:"Épices au cari, noix de coco râpée et sirop d'érable.",h:2,e:1,t:["epice","sucre"]},
+  {id:"pim-kimchi",n:"Kimchi Bomb",p:"La Pimenterie",c:"piquante",pep:"Piment thaï",d:"Inspirée du kimchi : piment thaï, sirop d'érable, ail et périlla.",h:3,e:1,t:["ferment","sucre"]},
+  {id:"pim-bonmatin",n:"Bon Matin",p:"La Pimenterie",c:"piquante",pep:"Piments forts",d:"Une sauce piquante au café, pensée pour le déjeuner.",h:2,e:1,t:["fume"]},
+  {id:"pim-fruit",n:"Le Fruit Défendu",p:"La Pimenterie",c:"piquante",pep:"Scorpion",d:"La plus forte de la maison : un mélange de piments à la chaleur rapide et durable.",h:5,t:["fruite"]},
+  {id:"pim-fumisterie",n:"Fumisterie XF",p:"La Pimenterie",c:"piquante",pep:"Piments forts",d:"Bière brune et café noir, en édition extra-forte.",h:4,e:1,t:["fume","ferment"]},
+  {id:"pim-vertigo",n:"Vertigo XF",p:"La Pimenterie",c:"piquante",pep:"Piments verts",d:"Sauce verde fraîche et herbacée, version extra-forte. Des tacos aux ramens.",h:4,e:1,t:["herbace","acide"]},
+  {id:"pim-kumquat",n:"Kumquat Crush",p:"La Pimenterie",c:"piquante",pep:"Piments doux",d:"Douce et fruitée, aux notes d'agrumes.",h:1,e:1,t:["fruite","acide"]},
+  {id:"pim-newton",n:"Newton",p:"La Pimenterie",c:"piquante",pep:"Chipotle",d:"Pommes du Québec, chipotle et une touche de sirop d'érable.",h:2,e:1,t:["fruite","fume","sucre"]},
+  {id:"pim-barbacoa",n:"Barbacoa BBQ",p:"La Pimenterie",c:"bbq",pep:"Cinq piments",d:"Sauce BBQ tex-mex, profonde, légèrement fumée grâce à cinq piments.",h:2,e:1,t:["bbq","fume"]},
+  {id:"pim-umami",n:"Umami BBQ",p:"La Pimenterie",c:"bbq",pep:"Piments",d:"Sauce BBQ axée sur l'umami.",h:1,e:1,t:["bbq","ferment"]},
+  /* ---- Firebarns ---- */
+  {id:"fb-rhum",n:"Rhum Chipotle",p:"Firebarns",c:"piquante",pep:"Chipotle",d:"Légèrement fumée et sucrée par le rhum. Pour les plats mexicains et les grillades.",h:2,e:1,t:["fume","sucre"]},
+  {id:"fb-tequila",n:"Tequila Lime",p:"Firebarns",c:"piquante",pep:"Piments forts",d:"Tequila et lime, pour les fruits de mer et les plats mexicains.",h:2,e:1,t:["acide","herbace"]},
+  {id:"fb-scotch",n:"Scotch Bonnet",p:"Firebarns",c:"piquante",pep:"Scotch bonnet",d:"Mélange acidulé, une touche de citron, puis la chaleur du scotch bonnet.",h:3,e:1,t:["acide","fruite"]},
+  {id:"fb-buffalo",n:"Buffalo crémeuse",p:"Firebarns",c:"piquante",pep:"Cayenne",d:"Cayenne et huile beurrée, finale onctueuse. Faite pour les ailes de poulet.",h:2,e:1,t:["acide"]},
+  {id:"fb-sriracha",n:"Sriracha",p:"Firebarns",c:"chili",pep:"Jalapeño rouge",d:"Jalapeño rouge vieilli en fût, ail. Douce, pour les plats asiatiques et la mayo épicée.",h:1,t:["ferment"]},
+  {id:"fb-ailnoir",n:"Sriracha Ail noir",p:"Firebarns",c:"chili",pep:"Jalapeño rouge",d:"Sriracha à l'ail noir, format 500 ml.",h:1,e:1,t:["ferment","sucre"]},
+  {id:"fb-truffe",n:"Sriracha Truffe noire",p:"Firebarns",c:"chili",pep:"Jalapeño rouge",d:"Sriracha à la truffe noire, format 500 ml.",h:1,e:1,t:["ferment"]},
+  {id:"fb-southwest",n:"BBQ Southwest",p:"Firebarns",c:"bbq",pep:"Chipotle",d:"Sauce BBQ à la bière noire et au chipotle, légèrement piquante et amère.",h:1,e:1,t:["bbq","fume"]},
+  {id:"fb-texas",n:"BBQ Texas",p:"Firebarns",c:"bbq",pep:"—",d:"Sucrée et légèrement relevée. Pour le bœuf, les côtes et la volaille.",h:1,e:1,t:["bbq","sucre"]},
+  {id:"fb-bourbon",n:"BBQ Bourbon Bacon",p:"Firebarns",c:"bbq",pep:"—",d:"La douceur du bourbon et le fumé du bacon.",h:1,e:1,t:["bbq","fume","sucre"]},
+  {id:"fb-miel",n:"BBQ Miel moutarde",p:"Firebarns",c:"bbq",pep:"—",d:"Au miel 100 % québécois. Pour les croquettes, burgers et hot-dogs.",h:1,e:1,t:["sucre","acide"]},
+  {id:"fb-memphis",n:"BBQ Memphis",p:"Firebarns",c:"bbq",pep:"—",d:"Épaisse, aigre-douce. Pour le porc et le poulet, ou en marinade.",h:1,e:1,t:["bbq","sucre","acide"]},
+  /* ---- Britannia Mills ---- */
+  {id:"bm-cire",n:"Cire à Chat",p:"Britannia Mills",c:"chili",pep:"Piments du domaine",d:"Une sriracha à la québécoise. Piquant 3/10.",h:2,t:["ferment"]},
+  {id:"bm-hotoka",n:"Hotoka",p:"Britannia Mills",c:"piquante",pep:"Piments du domaine",d:"Aux canneberges : légèrement piquante, sucrée, subtilement acidulée. 3/10.",h:2,t:["fruite","acide","sucre"]},
+  {id:"bm-bleue",n:"La Bleue est sauvage",p:"Britannia Mills",c:"piquante",pep:"Piments du domaine",d:"Aux bleuets sauvages. Piquant 3/10.",h:2,t:["fruite"]},
+  {id:"bm-tropic",n:"Tropic Hell Fever",p:"Britannia Mills",c:"piquante",pep:"Piments du domaine",d:"Ananas et pêche. Piquant 3/10.",h:2,t:["fruite","sucre"]},
+  {id:"bm-anette",n:"« Elle pique elle » Anette",p:"Britannia Mills",c:"piquante",pep:"Piments du domaine",d:"Façon relish, à l'aneth. Piquant 4/10.",h:2,t:["herbace","acide"]},
+  {id:"bm-boucane",n:"Chaude Boucane",p:"Britannia Mills",c:"piquante",pep:"Piments du domaine",d:"Fumée, aux accents de barbecue. Piquant 6/10.",h:3,t:["fume","bbq"]},
+  {id:"bm-ferme",n:"La Ferme Hantée",p:"Britannia Mills",c:"piquante",pep:"Piments fermentés",d:"Piments fermentés plusieurs mois. Piquant 6/10.",h:3,t:["ferment"]},
+  {id:"bm-fantomes",n:"Gare aux Fantômes",p:"Britannia Mills",c:"piquante",pep:"Ghost pepper du Québec",d:"Légèrement fumée, au piment fantôme (bhut jolokia) cultivé au Québec. 7/10.",h:4,t:["fume"]},
+  {id:"bm-must",n:"Le Must",p:"Britannia Mills",c:"speciale",pep:"Piments du domaine",d:"Moutarde piquante. 7/10.",h:4,t:["acide","epice"]},
+  {id:"bm-faucheuse",n:"La Grande Faucheuse",p:"Britannia Mills",c:"piquante",pep:"Piments extrêmes",d:"L'une des sauces les plus fortes du Québec. 9/10.",h:5,t:["fruite"]},
+  /* ---- Piko Peppers ---- */
+  {id:"pk-riko",n:"Piko Riko",p:"Piko Peppers",c:"piquante",pep:"Habanero, cayenne",d:"Piri-piri revisitée avec de la bière. Vue à Hot Ones, saison 19.",h:2,e:1,t:["acide","epice"]},
+  {id:"pk-volkano",n:"Volkano",p:"Piko Peppers",c:"piquante",pep:"Habanero rôti",d:"La plus forte de la marque : habanero rôti, citron, fruité.",h:4,e:1,t:["fruite","acide"]},
+  {id:"pk-coco",n:"Coco Buffalo",p:"Piko Peppers",c:"piquante",pep:"Habanero",d:"Buffalo au lait de coco. Pour sautés, rouleaux, ramens et caris.",h:2,e:1,t:["sucre","epice"]},
+  {id:"pk-ail",n:"Garlic Delight",p:"Piko Peppers",c:"piquante",pep:"Habanero",d:"L'ail sous cinq formes : frais, séché, frit, confit et en huile.",h:2,e:1,t:["herbace"]},
+  {id:"pk-psyracha",n:"Psyracha",p:"Piko Peppers",c:"chili",pep:"Piments",d:"Une sriracha très zestée.",h:2,e:1,t:["acide","ferment"]},
+  /* ---- Smoke Show ---- */
+  {id:"ss-jalapeno",n:"Jalapeño",p:"Smoke Show",c:"piquante",pep:"Jalapeño fumé",d:"Jalapeños fumés, sucrés au sirop d'érable. Superbe sur les huîtres.",h:1,e:1,t:["fume","sucre"]},
+  {id:"ss-habanero",n:"Habanero Lime",p:"Smoke Show",c:"piquante",pep:"Habanero",d:"Plus forte que l'originale. Pour les tacos et le poulet frit.",h:3,e:1,t:["acide","fruite"]},
+  {id:"ss-bbq",n:"Jalapeño BBQ",p:"Smoke Show",c:"bbq",pep:"Jalapeño fumé",d:"Sauce BBQ au jalapeño fumé.",h:1,e:1,t:["bbq","fume"]},
+  {id:"ss-dijon",n:"Jalapeño Dijonnaise",p:"Smoke Show",c:"speciale",pep:"Jalapeño fumé",d:"Moutarde de Dijon et mayonnaise au jalapeño fumé.",h:1,e:1,t:["acide","fume"]},
+  {id:"ss-aioli",n:"Jalapeño Aïoli",p:"Smoke Show",c:"speciale",pep:"Jalapeño fumé",d:"Aïoli au jalapeño fumé.",h:1,e:1,t:["fume","herbace"]},
+  /* ---- Mark's Hot Sauce ---- */
+  {id:"mk-bajan",n:"Style Bajan (Barbade)",p:"Mark's Hot Sauce",c:"piquante",pep:"Scotch bonnet",d:"Inspirée des sauces de la Barbade. Vue à Hot Ones, saison 14.",h:3,e:1,t:["acide","fruite"]},
+  {id:"mk-kimchi",n:"Kimchi fermenté",p:"Mark's Hot Sauce",c:"piquante",pep:"Piments",d:"Saveur et texture uniques de kimchi. Vue à Hot Ones, saison 24.",h:3,e:1,t:["ferment","epice"]},
+  {id:"mk-louisiane",n:"Style Louisiane",p:"Mark's Hot Sauce",c:"piquante",pep:"Piments rouges",d:"Même mélange que la Red Chili fermentée, mais fermentée bien plus longtemps.",h:2,e:1,t:["ferment","acide"]},
+  {id:"mk-jalapeno",n:"Jalapeño fermenté",p:"Mark's Hot Sauce",c:"piquante",pep:"Jalapeño",d:"Purée de jalapeño, ail et une note de beurre.",h:2,e:1,t:["ferment","herbace"]},
+  /* ---- Pat BBQ ---- */
+  {id:"pat-original",n:"Pat BBQ Originale",p:"Pat BBQ",c:"bbq",pep:"—",d:"La sauce BBQ de Cacouna, aussi offerte en format 3,8 L.",h:1,e:1,t:["bbq","sucre"]},
+  {id:"pat-spicy",n:"Pat BBQ Piquante",p:"Pat BBQ",c:"bbq",pep:"Épices",d:"Sans gluten : cassonade, mélasse, sirop d'érable, tomate et fumée.",h:2,e:1,t:["bbq","fume","sucre"]},
+  {id:"pat-farnham",n:"BBQ à la bière Farnham",p:"Pat BBQ",c:"bbq",pep:"—",d:"Sauce BBQ à la bière de Farnham, aussi excellente en marinade.",h:1,e:1,t:["bbq","ferment"]},
+  /* ---- Joe Beef / Au Pied de Cochon / St-Zacharie ---- */
+  {id:"jb-bbq",n:"Sauce BBQ Joe Beef",p:"Joe Beef",c:"bbq",pep:"—",d:"Fumée et légèrement sucrée : pomme, moutarde, tomate et mélasse.",h:1,e:1,t:["bbq","fume","sucre"]},
+  {id:"apc-erable",n:"BBQ à l'érable",p:"Au Pied de Cochon",c:"bbq",pep:"—",d:"Naturellement sucrée à la compote de pommes et au sirop d'érable.",h:1,e:1,t:["bbq","sucre"]},
+  {id:"apc-habanero",n:"BBQ érable & habanero",p:"Au Pied de Cochon",c:"bbq",pep:"Habanero",d:"La sauce BBQ à l'érable, relevée au habanero.",h:2,e:1,t:["bbq","sucre"]},
+  {id:"sz-erable",n:"Érable & Bourbon",p:"St-Zacharie",c:"piquante",pep:"Piments",d:"Sauce piquante à l'érable et au bourbon.",h:2,e:1,t:["sucre"]},
+  /* ---- Heartbeat ---- */
+  {id:"hb-red",n:"Red Habanero",p:"Heartbeat",c:"piquante",pep:"Habanero rouge",d:"Poivron, habanero rouge, ail et lime. Fermentée, sans agent de conservation. 5/10.",h:3,t:["acide","sucre"]},
+  {id:"hb-jalapeno",n:"Jalapeño",p:"Heartbeat",c:"piquante",pep:"Jalapeño, serrano",d:"Jalapeño, serrano, lime et coriandre. 4/10.",h:2,t:["herbace","acide"]},
+  {id:"hb-blueberry",n:"Blueberry Habanero",p:"Heartbeat",c:"piquante",pep:"Habanero",d:"Habanero fermenté, bleuets et ale aux bleuets. Contient du gluten. 3/10.",h:2,t:["fruite","ferment"]},
+  {id:"hb-dill",n:"Dill Pickle Serrano",p:"Heartbeat",c:"piquante",pep:"Serrano",d:"Le goût d'un cornichon à l'aneth bien aillé. 2/10.",h:1,t:["acide","herbace"]},
+  {id:"hb-mango",n:"Caribbean Mango Habanero",p:"Heartbeat",c:"piquante",pep:"Habanero orange",d:"Mangue, lime et coriandre. 5/10.",h:3,t:["fruite","sucre"]},
+  {id:"hb-pineapple",n:"Pineapple Habanero",p:"Heartbeat",c:"piquante",pep:"Habanero",d:"Ananas et habanero. Contient du blé.",h:3,e:1,t:["fruite","sucre"]},
+  {id:"hb-inflames",n:"In Flames",p:"Heartbeat",c:"piquante",pep:"Habanero rouge",d:"Leur habanero rouge, avec le piquant monté d'un cran. 7/10.",h:4,t:["acide"]},
+  {id:"hb-scorpion",n:"Scorpion",p:"Heartbeat",c:"piquante",pep:"Trinidad scorpion",d:"Betteraves, poivron et chipotle en adobo. Vue à Hot Ones, saison 13. 6/10.",h:3,t:["fume","sucre"]},
+  {id:"hb-meshuggah",n:"Meshuggah",p:"Heartbeat",c:"piquante",pep:"Naga, scorpion",d:"Garam masala, gingembre, curcuma et ail grillé. Très forte.",h:5,e:1,t:["epice"]},
+  {id:"hb-poirier",n:"Poirier's Louisiana Style",p:"Heartbeat",c:"piquante",pep:"Cayenne, habanero",d:"Cayenne fermenté, vinaigre, céleri et ail, avec le combattant Dustin Poirier.",h:2,e:1,t:["acide","ferment"]},
+  {id:"hb-creole",n:"Poirier's Creole Maple",p:"Heartbeat",c:"piquante",pep:"Cayenne",d:"La version créole à l'érable, pour ceux qui hésitent devant le piquant.",h:1,e:1,t:["sucre","acide"]},
+  {id:"hb-camp",n:"Camp Sauce",p:"Heartbeat",c:"piquante",pep:"Piments",d:"Condiment tout usage pensé pour le camping. Contient de l'orge.",h:2,e:1,t:["fume"]},
+  {id:"hb-lionsmane",n:"Lion's Mane Piri Piri",p:"Heartbeat",c:"piquante",pep:"Piri piri",d:"Piri piri moderne, terreuse, à la crinière de lion (champignon).",h:2,e:1,t:["epice","ferment"]},
+  {id:"hb-shiitake",n:"Shiitake Szechuan",p:"Heartbeat",c:"piquante",pep:"Piments",d:"Champignons shiitake et poivre du Sichuan.",h:2,e:1,t:["ferment","epice"]},
+  {id:"hb-verde",n:"Salsa Verde",p:"Heartbeat",c:"piquante",pep:"Piments verts",d:"Une salsa verde en sauce piquante.",h:2,e:1,t:["herbace","acide"]},
+  /* ---- Dawson's ---- */
+  {id:"dw-original",n:"Original Hot",p:"Dawson's",c:"piquante",pep:"Habanero",d:"Crémeuse : habanero floral, huile d'olive et beaucoup d'ail. Hot Ones, saison 5.",h:4,t:["fruite"]},
+  {id:"dw-cedar",n:"Cedar Smoked Garlic",p:"Dawson's",c:"piquante",pep:"Cayenne",d:"Fumée au cèdre, riche en ail, base d'huile d'olive. Hot Ones, saison 17.",h:2,t:["fume"]},
+  {id:"dw-garlicjal",n:"Garlic Jalapeño",p:"Dawson's",c:"piquante",pep:"Jalapeño, poblano",d:"Riche et onctueuse, très aillée, avec le mordant du jalapeño et du poblano.",h:2,e:1,t:["herbace"]},
+  {id:"dw-sichuan",n:"Sichuan Ghost",p:"Dawson's",c:"piquante",pep:"Ghost pepper",d:"Umami complexe, puis la chaleur intense du piment fantôme.",h:5,e:1,t:["epice","ferment"]},
+  {id:"dw-ghostmash",n:"XXX Ghost Mash",p:"Dawson's",c:"piquante",pep:"Bhut jolokia",d:"Purée épaisse de piment fantôme : énormément de chaleur.",h:5,e:1,t:["acide"]},
+  {id:"dw-shawarma",n:"Shawarma",p:"Dawson's",c:"piquante",pep:"Piments",d:"Pensée pour le shawarma. Vue à Hot Ones.",h:2,e:1,t:["epice","herbace"]},
+  /* ---- Pepper North ---- */
+  {id:"pn-stargazer",n:"Stargazer",p:"Pepper North",c:"piquante",pep:"Piments extrêmes",d:"Vue à Hot Ones, saison 11. 2e place des sauces ultra-fortes au Fiery Food Challenge.",h:5,e:1,t:["fruite"]},
+  {id:"pn-jerk",n:"Jerk & Scotch Bonnet",p:"Pepper North",c:"piquante",pep:"Scotch bonnet",d:"Inspirée du jerk jamaïcain. Vue à Hot Ones, saison 25.",h:3,e:1,t:["epice","fume"]},
+  {id:"pn-garlic",n:"Sweet Garlic & Habanero",p:"Pepper North",c:"piquante",pep:"Habanero",d:"Ail doux et habanero de l'Ontario.",h:2,e:1,t:["sucre"]},
+  {id:"pn-blueberry",n:"Wild Blueberry & Scorpion",p:"Pepper North",c:"piquante",pep:"Scorpion",d:"Bleuets sauvages et piment scorpion.",h:4,e:1,t:["fruite"]},
+  {id:"pn-mango",n:"Bajan-Style Mango & Habanero",p:"Pepper North",c:"piquante",pep:"Habanero",d:"Mangue et habanero à la façon de la Barbade.",h:3,e:1,t:["fruite","acide"]},
+  {id:"pn-serrano",n:"Red Serrano & Reaper",p:"Pepper North",c:"chili",pep:"Serrano rouge, reaper",d:"Inspirée de la sriracha : chipotle, lime et sirop d'érable.",h:4,e:1,t:["fume","sucre"]},
+  {id:"pn-nojoke",n:"No Joke",p:"Pepper North",c:"piquante",pep:"Ghost pepper",d:"Piment fantôme, oignon doux, ail rôti et lime.",h:4,e:1,t:["acide"]},
+  /* ---- Top Shelf Canada ---- */
+  {id:"ts-heat",n:"Front Street Heat",p:"Top Shelf Canada",c:"piquante",pep:"Poivron rouge rôti",d:"Très douce et pleine de goût : base de poivron rouge rôti plutôt que de vinaigre.",h:1,t:["sucre"]},
+  {id:"ts-fire",n:"Front Street Fire",p:"Top Shelf Canada",c:"piquante",pep:"Poivron rouge rôti",d:"La même base, en version moyenne. Sucrée au miel, conservée au jus de lime.",h:3,t:["sucre","acide"]},
+  {id:"ts-inferno",n:"Front Street Inferno",p:"Top Shelf Canada",c:"piquante",pep:"Poivron rouge rôti",d:"La plus forte de la trilogie.",h:4,t:["sucre"]},
+  /* ---- Kozlik's ---- */
+  {id:"kz-triple",n:"Triple Crunch",p:"Kozlik's",c:"speciale",pep:"—",d:"Trois graines de moutarde, whisky canadien et miel.",h:1,e:1,t:["sucre","epice"]},
+  {id:"kz-niagara",n:"Niagara Classic",p:"Kozlik's",c:"speciale",pep:"—",d:"Moutarde savoureuse, légèrement sucrée et fruitée.",h:1,e:1,t:["acide","fruite"]},
+  {id:"kz-smokey",n:"Sweet & Smokey",p:"Kozlik's",c:"speciale",pep:"—",d:"Moutarde sucrée et fumée, une favorite des clients.",h:1,e:1,t:["fume","sucre"]},
+  {id:"kz-maple",n:"Amazing Maple",p:"Kozlik's",c:"speciale",pep:"—",d:"Moutarde à l'érable.",h:1,e:1,t:["sucre"]},
+  {id:"kz-dijon",n:"Daily Dijon",p:"Kozlik's",c:"speciale",pep:"—",d:"Crémeuse, piquante au nez, finale douce.",h:2,e:1,t:["acide","epice"]},
+  {id:"kz-mostarda",n:"Italian Mostarda",p:"Kozlik's",c:"speciale",pep:"—",d:"Xérès, cerises, abricots et cassis. Pour fromages et charcuteries.",h:2,e:1,t:["fruite","sucre"]},
+  /* ---- Abokichi / Super Magic Taste ---- */
+  {id:"ab-chili",n:"OKAZU Chili Miso",p:"Abokichi",c:"chili",pep:"Piment",d:"Huile pimentée japonaise au miso et au sésame, riche en umami. Prix sofi 2020.",h:2,e:1,t:["ferment","epice"]},
+  {id:"ab-spicy",n:"OKAZU Spicy Chili Miso",p:"Abokichi",c:"chili",pep:"Piment",d:"La version plus piquante de l'OKAZU.",h:4,e:1,t:["ferment","epice"]},
+  {id:"ab-curry",n:"OKAZU Curry Miso",p:"Abokichi",c:"chili",pep:"Piment",d:"Doux : épices à cari, sésame et miso.",h:1,e:1,t:["epice","ferment"]},
+  {id:"smt-crisp",n:"Chili Crisp",p:"Super Magic Taste",c:"chili",pep:"Gochugaru",d:"Croquant : ail caramélisé, sésame et amandes. Végane, sans gluten, sans MSG.",h:2,e:1,t:["epice","sucre"]},
+  /* ---- Colombie-Britannique ---- */
+  {id:"gl-original",n:"The Original",p:"Gladstone",c:"piquante",pep:"Piments",d:"Petits lots, sans agent de remplissage ni conservateur.",h:2,e:1,t:["acide"]},
+  {id:"gl-chipotle",n:"Hot Chipotle",p:"Gladstone",c:"piquante",pep:"Chipotle",d:"Version chipotle, plus relevée.",h:3,e:1,t:["fume"]},
+  {id:"gl-honey",n:"Hot Honey",p:"Gladstone",c:"piquante",pep:"Piments",d:"Au miel local, qui adoucit le feu.",h:2,e:1,t:["sucre"]},
+  {id:"hd-og",n:"Holy Duck Original",p:"Holy Duck",c:"chili",pep:"Piments",d:"Huile pimentée cantonaise au gras de canard de la vallée du Fraser. Sans MSG.",h:2,e:1,t:["epice","fume"]},
+  {id:"hd-extra",n:"Extra Ducking",p:"Holy Duck",c:"chili",pep:"Piments",d:"La version extra-piquante.",h:4,e:1,t:["epice"]},
+  {id:"hd-zero",n:"Zero Ducks",p:"Holy Duck",c:"chili",pep:"Piments",d:"La version végane.",h:2,e:1,t:["epice"]},
+  {id:"sr-garlic",n:"Chili Garlic",p:"Sriracha Revolver",c:"chili",pep:"Piments",d:"Deux fois plus de piments que les autres : la plus polyvalente.",h:3,e:1,t:["acide"]},
+  {id:"sr-ginger",n:"Jalapeño Ginger",p:"Sriracha Revolver",c:"chili",pep:"Jalapeño",d:"Jalapeño, avocat et gingembre.",h:2,e:1,t:["herbace","acide"]},
+  {id:"sr-mango",n:"Habanero (Clean Mango)",p:"Sriracha Revolver",c:"chili",pep:"Habanero",d:"Mangue bio, poivron et habanero.",h:3,e:1,t:["fruite","sucre"]},
+  {id:"sr-beets",n:"Beets & Tequila",p:"Sriracha Revolver",c:"chili",pep:"Piments",d:"Ample et luxueuse, à la betterave et à la tequila.",h:2,e:1,t:["sucre","acide"]},
+  {id:"sr-cilantro",n:"Cilantro & Lime",p:"Sriracha Revolver",c:"chili",pep:"Piments",d:"Coriandre et lime.",h:2,e:1,t:["herbace","acide"]},
+  {id:"hq-fivestar",n:"Five Star Competition",p:"House of Q",c:"bbq",pep:"—",d:"La sauce de leur équipe de compétition depuis 2015. Sucrée et acidulée.",h:1,e:1,t:["bbq","sucre"]},
+  {id:"hq-rocknred",n:"Rock'n Red",p:"House of Q",c:"bbq",pep:"—",d:"Tomate et vinaigre à la Caroline, une pointe de fumée et de poivre.",h:1,e:1,t:["bbq","acide"]},
+  {id:"hq-rocknred2",n:"Rock'n Red 2.0",p:"House of Q",c:"bbq",pep:"—",d:"La version plus piquante de la Rock'n Red.",h:2,e:1,t:["bbq","acide"]},
+  {id:"hq-gold",n:"Slow Smoke Gold",p:"House of Q",c:"bbq",pep:"—",d:"Sauce BBQ à la moutarde, primée en 2026 aux International Flavor Awards.",h:1,e:1,t:["bbq","acide"]},
+  {id:"vih-owl",n:"Owl's Screech",p:"Vancouver Island Hot Sauce",c:"piquante",pep:"Piments",d:"Utilisée par Arbutus Distillery dans sa vodka.",h:3,e:1,t:["acide"]},
+  {id:"icp-sriracha",n:"Sriracha",p:"Island Chef Pepper Co.",c:"chili",pep:"Fresno",d:"Sriracha aux piments Fresno : plus forte et plus fruitée que la classique.",h:2,e:1,t:["fruite","ferment"]},
+  /* ---- Alberta ---- */
+  {id:"cb-original",n:"Original BBQ",p:"Cattle Boyz",c:"bbq",pep:"—",d:"Entre glaçage et sauce BBQ : sucrée, acidulée, avec un petit kick. Plus de 30 prix depuis 1998.",h:1,e:1,t:["bbq","sucre","acide"]},
+  {id:"cb-chili",n:"Sweet Chili",p:"Cattle Boyz",c:"bbq",pep:"Piments",d:"Sucrée et piquante. En glaçage, trempette ou condiment.",h:2,e:1,t:["sucre"]},
+  {id:"cb-bacon",n:"Chipotle Maple Bacon",p:"Cattle Boyz",c:"bbq",pep:"Chipotle",d:"Chipotle, érable et bacon.",h:2,e:1,t:["bbq","fume","sucre"]},
+  {id:"jr-campfire",n:"Maple Campfire Dip & Grill",p:"Jordan Ridge",c:"bbq",pep:"—",d:"Vieille recette familiale de boulettes, qui rappelle les feux de camp.",h:1,e:1,t:["sucre","fume"]},
+  {id:"jr-sweet",n:"Sweet BBQ",p:"Jordan Ridge",c:"bbq",pep:"—",d:"Sauce BBQ sucrée, de recettes familiales albertaines.",h:1,e:1,t:["bbq","sucre"]},
+  {id:"jr-jalapeno",n:"Sweet Jalapeño BBQ",p:"Jordan Ridge",c:"bbq",pep:"Jalapeño",d:"Sauce BBQ primée, sucrée et relevée au jalapeño.",h:2,e:1,t:["bbq","sucre","herbace"]},
+  {id:"ph-haskap",n:"Haskap BBQ Original",p:"Prairie Hill Farms",c:"bbq",pep:"—",d:"Sauce BBQ aux baies d'haskap des Prairies.",h:1,e:1,t:["bbq","fruite"]},
+  /* ---- Île-du-Prince-Édouard ---- */
+  {id:"mm-original",n:"Maritime Madness",p:"Maritime Madness",c:"piquante",pep:"Habanero",d:"Habanero, ail et une touche de « moonshine » de l'Î.-P.-É. Façon Louisiane.",h:3,e:1,t:["acide","ferment"]},
+  {id:"mm-lime",n:"Lime Cilantro",p:"Maritime Madness",c:"piquante",pep:"Cayenne",d:"Lime, coriandre, oignon et ail. Pensée pour les huîtres de l'Île.",h:2,e:1,t:["acide","herbace"]},
+  {id:"mm-mustard",n:"Habanero Mustard",p:"Maritime Madness",c:"speciale",pep:"Habanero",d:"Moutarde au habanero, poivre noir et ail. 10/12.",h:4,t:["acide","epice"]},
+  {id:"mm-mole",n:"Mexican Mole",p:"Maritime Madness",c:"piquante",pep:"Piments",d:"Inspirée du mole : cacao et sésame. 6/12. Sans sucre ajouté.",h:3,t:["epice","fume"]},
+  {id:"mm-bacon",n:"Bacon Blaze",p:"Maritime Madness",c:"piquante",pep:"Cayenne",d:"Cayenne, tomate et saveur de bacon. 4/12.",h:2,t:["fume"]},
+  {id:"mm-potato",n:"Frig That's a Hot Potato",p:"Maritime Madness",c:"piquante",pep:"Chipotle",d:"Pommes de terre et oignons de l'Î.-P.-É., une touche de chipotle fumé.",h:2,e:1,t:["fume"]},
+  {id:"mm-candied",n:"Candied Habanero",p:"Maritime Madness",c:"piquante",pep:"Habanero",d:"Sucrée, qui fait ressortir le côté fruité du habanero. 10/12.",h:4,t:["sucre","fruite"]},
+  {id:"mm-chipotle",n:"Fiery Chipotle",p:"Maritime Madness",c:"piquante",pep:"Chipotle, cayenne",d:"Chipotle rôti et beaucoup d'ail. 6/12.",h:3,t:["fume"]},
+  {id:"mm-giver",n:"Giv'er",p:"Maritime Madness",c:"piquante",pep:"Ghost pepper",d:"Au piment fantôme : une vraie brûlure.",h:5,e:1,t:["acide"]},
+  {id:"mm-bbq",n:"Super Sauce BBQ",p:"Maritime Madness",c:"bbq",pep:"—",d:"Inspirée du BBQ de Kansas City : acidulée, fumée, une touche d'umami.",h:1,e:1,t:["bbq","fume","acide"]},
+];
 const heatN=['','Doux','Moyen','Relevé','Fort','Extrême'];
 const $=s=>document.querySelector(s);
 
@@ -350,7 +518,8 @@ try{area=localStorage.getItem('pdi-region')||'qc';mine=JSON.parse(localStorage.g
 if(!regions.some(r=>r.id===area))area='qc';
 ratings.local={...mine};
 
-const shopsFor=x=>shops.filter(s=>s.m.includes(x.p));
+const makerSite=p=>({id:'site-'+p,n:'Site de '+p,k:'Boutique en ligne du fabricant',r:ALL,w:1,u:makers[p].u,m:[p]});
+const shopsFor=x=>[...shops.filter(s=>s.m.includes(x.p)),makerSite(x.p)];
 const inArea=s=>area==='all'||s.r.includes(area);
 const localShops=x=>shopsFor(x).filter(inArea);
 const stores=x=>localShops(x).filter(s=>!s.w);
@@ -359,11 +528,13 @@ const pst=k=>`<span class="pst">${ico(k,22)}${tastes[k].n}</span>`;
 const avg=id=>{const v=Object.values(ratings).map(r=>r[id]).filter(Boolean);return v.length?{a:v.reduce((x,y)=>x+y,0)/v.length,n:v.length}:{a:0,n:0}};
 const starTxt=a=>'★'.repeat(Math.round(a))+'☆'.repeat(5-Math.round(a));
 const R=()=>regions.find(r=>r.id===area).n;
-const W=()=>({qc:'au Québec',on:'en Ontario',ca:'ailleurs au Canada',all:'au Canada'})[area];
+const W=()=>({qc:'au Québec',on:'en Ontario',ouest:"dans l'Ouest canadien",atl:'dans les provinces atlantiques',all:'au Canada'})[area];
+const PV={QC:'Québec',ON:'Ontario',BC:'Colombie-Britannique',AB:'Alberta',PE:'Î.-P.-É.'};
 
 $('#area').innerHTML=regions.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');
 $('#area').value=area;
-$('#maker').innerHTML='<option value="">Tous les fabricants</option>'+Object.keys(makers).map(m=>`<option>${m}</option>`).join('');
+$('#maker').innerHTML='<option value="">Tous les fabricants</option>'+Object.keys(makers).sort((a,b)=>a.localeCompare(b,'fr')).map(m=>`<option value="${m}">${m} (${makers[m].pv})</option>`).join('');
+$('#cat').innerHTML='<option value="">Tous les types</option>'+Object.entries(cats).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 $('#chips').innerHTML=Object.entries(tastes).map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="false">${ico(k,28)}${t.n}</button>`).join('');
 $('#legend').innerHTML=Object.entries(tastes).map(([k,t])=>`<div class="lg">${ico(k,56)}<div><b>${t.n}</b><span>${t.d}</span></div></div>`).join('');
 
@@ -375,34 +546,35 @@ function renderShops(){
   const list=shops.filter(inArea).sort((a,b)=>(a.w||0)-(b.w||0)||a.n.localeCompare(b.n,'fr'));
   $('#shops').innerHTML=list.map(s=>{const n=sauces.filter(x=>s.m.includes(x.p)).length;return `<div class="shop"><span class="k">${s.w?'En ligne · livre au Canada':s.k}</span><b>${s.n}</b><span>${s.w?s.k+' · ':''}${s.m.join(', ')}</span><div class="acts"><button data-shop="${s.id}">Voir ses sauces (${n})</button>${s.u?`<a href="${s.u}" target="_blank" rel="noopener">Site ↗</a>`:''}</div></div>`}).join('');
   const hid=shops.filter(s=>!inArea(s));
-  $('#shopNote').textContent=hid.length?`${list.length} détaillants sur ${shops.length}. Non affichés ${W()} parce qu'ils n'y ont pas de magasin : ${hid.map(s=>s.n).join(', ')}. Choisissez « Toutes les régions » pour tout voir.`:`Les ${shops.length} détaillants répertoriés sont affichés.`;
+  $('#shopNote').textContent=hid.length?`${list.length} détaillants sur ${shops.length}. Non affichés ${W()} parce qu'ils n'y ont pas de magasin : ${hid.map(s=>s.n).join(', ')}. Choisissez « Tout le Canada » pour tout voir.`:`Les ${shops.length} détaillants répertoriés sont affichés.`;
 }
 
 function render(){
-  const q=$('#q').value.trim().toLowerCase(),h=+$('#heat').value,so=$('#sort').value,mk=$('#maker').value;
+  const q=$('#q').value.trim().toLowerCase(),h=+$('#heat').value,so=$('#sort').value,mk=$('#maker').value,ct=$('#cat').value;
   const sh=shops.find(s=>s.id===shopF);
-  let list=sauces.filter(x=>localShops(x).length&&(!h||x.h===h)&&(!mk||x.p===mk)&&[...sel].every(k=>x.t.includes(k))&&(!sh||sh.m.includes(x.p))&&(!q||(x.n+' '+x.p+' '+x.pep+' '+x.d).toLowerCase().includes(q)));
+  let list=sauces.filter(x=>(!ct||x.c===ct)&&(!h||x.h===h)&&(!mk||x.p===mk)&&[...sel].every(k=>x.t.includes(k))&&(!sh||sh.m.includes(x.p))&&(!q||(x.n+' '+x.p+' '+x.pep+' '+x.d+' '+cats[x.c]+' '+makers[x.p].w).toLowerCase().includes(q)));
   list.sort((a,b)=>so==='heat'?b.h-a.h:so==='mild'?a.h-b.h:so==='rating'?(avg(b.id).a-avg(a.id).a)||a.n.localeCompare(b.n,'fr'):a.n.localeCompare(b.n,'fr'));
   $('#active').innerHTML=sh?`<span>Marques tenues par <b>${sh.n}</b></span><button id="clearShop">Retirer ce filtre ×</button>`:'';
   $('#grid').innerHTML=list.length?list.map(x=>{const rt=avg(x.id),st=stores(x),on=localShops(x).filter(s=>s.w);return `<article class="card">
     <div class="art" style="background:${makers[x.p].c}1f"><div class="dots">${x.t.map(k=>ico(k,30,1)).join('')}</div><span class="mk">${x.p}</span>${bottle(makers[x.p].c,x.t)}</div>
     <div class="body">
-      <h3>${x.n}</h3><div class="by">${x.p} · ${x.pep}</div>
+      <span class="cat">${cats[x.c]}</span><h3>${x.n}</h3><div class="by">${x.p} · ${makers[x.p].w} (${makers[x.p].pv})${x.pep!=='—'?' · '+x.pep:''}</div>
       <div class="tags">${x.t.map(pst).join('')}</div>
       <p>${x.d}</p>
       <div class="heat">Piquant <b>${'●'.repeat(x.h)}${'○'.repeat(5-x.h)}</b> ${heatN[x.h]}${x.e?' (estimé)':''}</div>
       <div class="stars">${rt.n?`<span class="s">${starTxt(rt.a)}</span>${rt.a.toFixed(1)} (${rt.n} vote${rt.n>1?'s':''})`:'Pas encore notée'}</div>
-      <div class="near"><b>${st.length?'En magasin : '+st.map(s=>s.n).join(', '):'Pas de magasin connu '+W()}</b>${on.length?`Aussi en ligne chez ${on.length} détaillant${on.length>1?'s':''}`:''}
+      <div class="near"><b>${st.length?'En magasin : '+st.map(s=>s.n).join(', '):'Aucun magasin connu '+W()}</b>${`En ligne : ${on.length} boutique${on.length>1?'s':''}`}
       <button class="open" data-id="${x.id}">Où l'acheter · noter</button></div>
-    </div></article>`}).join(''):`<div class="empty">Aucune sauce ne correspond ${W()}. Retirez une pastille ou changez de région.</div>`;
-  $('#kSauces').textContent=sauces.filter(x=>localShops(x).length).length;
+    </div></article>`}).join(''):`<div class="empty">Aucune sauce ne correspond à ces filtres. Retirez une pastille ou un filtre.</div>`;
+  $('#kSauces').textContent=sauces.length;
+  $('#count').textContent=`${list.length} sauce${list.length>1?'s':''} sur ${sauces.length}`;
   $('#kMakers').textContent=Object.keys(makers).length;
   $('#kShops').textContent=shops.filter(inArea).length;
 }
 
 function openSauce(id){
   const x=sauces.find(s=>s.id===id),rt=avg(id),m=mine[id]||0,ls=localShops(x).sort((a,b)=>(a.w||0)-(b.w||0));
-  $('#dlg').innerHTML=`<div class="dtop" style="background:${makers[x.p].c}">${bottle(makers[x.p].c,x.t)}<div><h3 id="dName">${x.n}</h3><div class="by">${x.p} · ${makers[x.p].w}</div><div class="by">${x.pep} · ${heatN[x.h]}${x.e?' (estimé)':''}</div></div><button class="x" id="dClose" aria-label="Fermer">×</button></div>
+  $('#dlg').innerHTML=`<div class="dtop" style="background:${makers[x.p].c}">${bottle(makers[x.p].c,x.t)}<div><h3 id="dName">${x.n}</h3><div class="by">${x.p} · ${makers[x.p].w}, ${PV[makers[x.p].pv]}</div><div class="by">${cats[x.c]}${x.pep!=='—'?' · '+x.pep:''} · ${heatN[x.h]}${x.e?' (estimé)':''}</div></div><button class="x" id="dClose" aria-label="Fermer">×</button></div>
   <div class="dbody">
     <div class="tags">${x.t.map(pst).join('')}</div>
     <p style="margin:0">${x.d}</p>
@@ -410,8 +582,8 @@ function openSauce(id){
     <div class="rate" role="group" aria-label="Noter sur 5">${[1,2,3,4,5].map(i=>`<button data-r="${i}" class="${i<=m?'on':''}" aria-label="${i} étoile${i>1?'s':''}">★</button>`).join('')}</div>
     <p class="note" id="rMsg">${rt.n?`Moyenne ${rt.a.toFixed(1)} sur 5, ${rt.n} vote${rt.n>1?'s':''}.`:'Soyez le premier à la noter.'}${fb?(user?'':' Connectez-vous pour noter.'):' Votre note est gardée sur cet appareil.'}</p>
     <h4>Où trouver ${x.p} ${W()}</h4>
-    <ul class="slist">${ls.map(s=>`<li><div><b>${s.n}</b><span>${s.w?'En ligne · '+s.k:s.k+' · certaines succursales'}</span></div>${s.u?`<a href="${s.u}" target="_blank" rel="noopener">Site ↗</a>`:''}</li>`).join('')}</ul>
-    <p class="note">Ces détaillants tiennent la marque, pas forcément cette sauce précise. Vérifiez avant de vous déplacer.</p>
+    <ul class="slist">${ls.map(s=>`<li><div><b>${s.n}</b><span>${s.w?'En ligne · '+s.k:s.k+(/Épicerie|Entrepôt/.test(s.k)?' · certaines succursales':'')}</span></div>${s.u?`<a href="${s.u}" target="_blank" rel="noopener">Site ↗</a>`:''}</li>`).join('')}</ul>
+    <p class="note">Ces détaillants tiennent la marque selon des sources publiques, pas forcément cette sauce précise. Vérifiez avant de vous déplacer.</p>
     <button class="order" disabled>Commander chez ${x.p} : bientôt</button>
   </div>`;
   $('#dlg').dataset.id=id;
@@ -451,7 +623,7 @@ $('#authBtn').addEventListener('click',()=>{if(!fb)return;if(user){fb.au.signOut
 const all=()=>{renderShops();render()};
 $('#area').addEventListener('change',e=>{area=e.target.value;shopF='';try{localStorage.setItem('pdi-region',area)}catch(_){}all()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));render()});
-['#q','#heat','#sort','#maker'].forEach(s=>$(s).addEventListener('input',render));
+['#q','#heat','#sort','#maker','#cat'].forEach(s=>$(s).addEventListener('input',render));
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.open');if(b)openSauce(b.dataset.id)});
 $('#active').addEventListener('click',e=>{if(e.target.id==='clearShop'){shopF='';render()}});
 $('#shops').addEventListener('click',e=>{const b=e.target.closest('button[data-shop]');if(!b)return;shopF=b.dataset.shop;render();$('#sauces').scrollIntoView()});
