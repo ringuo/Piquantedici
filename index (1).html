@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piquant d'ici — les sauces piquantes près de chez vous</title>
+<meta name="claude:search" content="Répertoire de sauces piquantes canadiennes (La Pimenterie, Firebarns, Heartbeat) avec des pastilles de goût colorées, un niveau de piquant, des notes données par les visiteurs connectés avec Google ou Facebook et la liste des détaillants qui les vendent par région. Le visiteur choisit sa région, filtre par pastilles et par piquant, puis voit où acheter. Une section explique le futur modèle de commande en ligne où le fabricant livre. Style affiche illustrée rouge piment et jaune.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#1d0d0a);--ink:light-dark(#2a0f0a,#fbe9d8);--red:#c8231b;--deep:light-dark(#7d120d,#3a120d);--sun:#ffc21a;--card:light-dark(#ffffff,#2a1410);--line:light-dark(#f0dcc4,#4a2620);--mute:light-dark(#6b4a40,#c9a99a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,42px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.pst{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:3px 10px 3px 4px;border-radius:999px;background:var(--line);color:var(--ink)}
+.ic{display:inline-grid;place-items:center;border-radius:50%;flex:none}
+.ic svg{width:66%;height:66%;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.note{font-size:13px;color:var(--mute);margin:4px 0 0}
+.sub{max-width:42em;margin:8px 0 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--red);color:#fff8ec}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.logo{font-family:"Alfa Slab One",serif;font-size:22px;color:#fff8ec;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:18px;flex-wrap:wrap}
+header nav a{color:#fff8ec;text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}
+header nav a:hover{text-decoration:underline}
+@media(max-width:640px){header nav{display:none}}
+.auth{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #fff8ec;background:none;color:#fff8ec;font-weight:700;cursor:pointer}
+.auth[hidden]{display:none}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Piquant d'ici</a>
+    <nav><a href="#sauces">Les sauces</a><a href="#detaillants">Où acheter</a><a href="#pastilles">Pastilles</a><a href="#pros">Fabricants et commerçants</a></nav>
+    <button class="auth" id="authBtn" hidden>Se connecter</button>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--deep);color:#fff8ec;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:48px;padding-bottom:48px}
+.hero h1{font-size:clamp(36px,6vw,56px)}
+.hero p{font-size:18px;max-width:32em;color:#fbe0cc}
+.loc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff8ec;color:#2a0f0a;border-radius:16px;padding:10px 10px 10px 16px;max-width:520px}
+.loc label{font-weight:700}
+.loc select{flex:1 1 180px;min-height:44px;border:2px solid #f0dcc4;border-radius:12px;padding:0 12px;background:#fff;color:#2a0f0a;font-size:16px}
+.loc a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:var(--red);color:#fff8ec;font-weight:700;text-decoration:none}
+.kpis{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.kpis b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:32px;color:var(--sun)}
+.kpis span{font-size:14px;color:#fbe0cc}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:280px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Les sauces piquantes d'ici, et où les trouver.</h1>
+      <p>Choisissez vos pastilles de goût, voyez ce qu'en pensent les autres amateurs, puis le détaillant qui la vend dans votre région.</p>
+      <div class="loc">
+        <label for="area">Votre région</label>
+        <select id="area"></select>
+        <a href="#sauces">Voir les sauces</a>
+      </div>
+      <div class="kpis">
+        <div><b id="kSauces">–</b><span>sauces offertes dans votre région</span></div>
+        <div><b id="kMakers">–</b><span>fabricants canadiens</span></div>
+        <div><b id="kShops">–</b><span>détaillants</span></div>
+      </div>
+    </div>
+    <svg id="heroArt" viewBox="0 0 520 360" role="img" aria-label="Une bouteille de sauce piquante entourée de pastilles de goût colorées"></svg>
+  </div>
+</section>
+
+<style>
+#sauces{padding:56px 0}
+.head{margin-bottom:20px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filters input,.filters select{min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px}
+.filters input{flex:1 1 220px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:500}
+.chip{padding-left:6px}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.active{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:-10px 0 20px}
+.active:empty{display:none}
+.active button{min-height:36px;border-radius:999px;border:0;background:var(--sun);color:#2a0f0a;padding:0 14px;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{height:140px;display:grid;place-items:center;position:relative}
+.card .art>svg{height:120px;width:auto}
+.card .dots{position:absolute;top:12px;left:12px;display:flex;gap:4px}
+.card .dots .ic{border:2px solid #fff8ec}
+.card .mk{position:absolute;top:12px;right:12px;background:#2a0f0a;color:#fff8ec;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:21px}
+.by{font-size:14px;color:var(--mute);margin-top:-4px}
+.card p{margin:0;font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.heat{font-size:14px;color:var(--mute)}
+.heat b{color:var(--red);letter-spacing:1px}
+.stars{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.stars .s{color:#e8a01c;font-size:18px;letter-spacing:1px}
+.near{font-size:14px;border-top:2px solid var(--line);padding-top:10px;margin-top:auto}
+.near b{display:block}
+.open{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--red);color:#fff8ec;font-weight:700;cursor:pointer;width:100%;margin-top:6px}
+.empty{padding:40px;text-align:center;color:var(--mute);grid-column:1/-1}
+</style>
+<section id="sauces">
+  <div class="wrap">
+    <div class="head">
+      <h2>Les sauces</h2>
+      <p class="note">Sauces, descriptions et détaillants tirés des fiches publiques des fabricants et des détaillants. Les pastilles et les piquants marqués « estimé » sont mes propositions, à faire valider par chaque fabricant.</p>
+    </div>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Chercher une sauce, un piment, un fabricant…" aria-label="Rechercher">
+      <select id="maker" aria-label="Fabricant"></select>
+      <select id="heat" aria-label="Piquant">
+        <option value="0">Tous les piquants</option>
+        <option value="1">Doux</option><option value="2">Moyen</option><option value="3">Relevé</option><option value="4">Fort</option><option value="5">Extrême</option>
+      </select>
+      <select id="sort" aria-label="Trier">
+        <option value="rating">Mieux notées</option>
+        <option value="heat">Plus piquantes</option>
+        <option value="mild">Plus douces</option>
+        <option value="name">Nom</option>
+      </select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Pastilles de goût"></div>
+    <div class="active" id="active"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+#detaillants{background:var(--sun);color:#2a0f0a;padding:56px 0}
+.shops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.shop{background:#fff8ec;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.shop .k{font-size:12px;font-weight:700;color:#c8231b}
+.shop b{font-size:18px}
+.shop span{font-size:14px;color:#6b4a40}
+.shop .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.shop button,.shop a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:2px solid #2a0f0a;background:none;color:#2a0f0a;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px}
+</style>
+<section id="detaillants">
+  <div class="wrap">
+    <h2>Où acheter dans votre région</h2>
+    <p class="sub">Les épiceries et boutiques connues pour tenir ces marques. Toutes les succursales n'ont pas toutes les sauces : vérifiez auprès du magasin avant de vous déplacer. Quand les commerçants s'inscriront, chacun pourra indiquer ses propres tablettes, succursale par succursale.</p>
+    <div class="shops" id="shops"></div>
+    <p class="note" id="shopNote" style="color:#6b4a40;margin-top:16px"></p>
+  </div>
+</section>
+
+<style>
+#pastilles{padding:56px 0}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.lg{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
+.lg i{width:48px;height:48px;border-radius:50%;flex:none}
+.lg b{display:block;font-size:18px}
+.lg span{font-size:15px;color:var(--mute)}
+</style>
+<section id="pastilles">
+  <div class="wrap">
+    <h2>Les pastilles de goût</h2>
+    <p class="sub">Une couleur par profil, la même pour toutes les marques, pour savoir en un coup d'œil à quoi s'attendre. Chaque sauce en porte jusqu'à trois.</p>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+
+<style>
+#pros{background:var(--deep);color:#fff8ec;padding:56px 0}
+#pros .sub{color:#fbe0cc}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:32px}
+.fs{background:#fff8ec;color:#2a0f0a;border-radius:16px;padding:18px}
+.fs b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:20px;margin-bottom:4px}
+.fs span{font-size:15px;color:#6b4a40}
+.fs.me{background:var(--sun)}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.au{border:2px solid #fbe0cc55;border-radius:16px;padding:20px}
+.au h3{font-size:22px;color:var(--sun);margin-bottom:8px}
+.au ul{margin:0;padding-left:18px;color:#fbe0cc}
+.au li{margin:4px 0}
+.soon{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;background:var(--sun);color:#2a0f0a;padding:4px 12px;border-radius:999px}
+@media(max-width:860px){.aud{grid-template-columns:1fr}}
+</style>
+<section id="pros">
+  <div class="wrap">
+    <h2>Bientôt : commander en ligne</h2>
+    <p class="sub">La fiche de chaque sauce deviendra un bouton « Commander ». La commande va directement au fabricant, qui l'expédie. La plateforme garde une petite commission sur chaque vente.</p>
+    <div class="flow">
+      <div class="fs"><b>1. Le client</b><span>trouve sa sauce et paie en ligne sur Piquant d'ici.</span></div>
+      <div class="fs me"><b>2. La plateforme</b><span>encaisse, retient une petite commission et transmet la commande.</span></div>
+      <div class="fs"><b>3. Le fabricant</b><span>reçoit la commande et le paiement, puis prépare le colis.</span></div>
+      <div class="fs"><b>4. La livraison</b><span>part directement de chez le fabricant vers le client.</span></div>
+    </div>
+    <div class="aud">
+      <div class="au"><h3>Amateurs</h3><ul><li>Les sauces d'ici au même endroit</li><li>Des pastilles de goût communes à toutes les marques</li><li>Les notes d'autres amateurs</li></ul></div>
+      <div class="au"><h3>Fabricants</h3><ul><li>Une fiche pour chaque sauce, validée par vous</li><li>La liste des commerces qui vous vendent</li><li>Plus tard : vente en ligne sans site à gérer</li></ul><span class="soon">Inscription bientôt</span></div>
+      <div class="au"><h3>Commerçants</h3><ul><li>Indiquez les sauces sur vos tablettes</li><li>Les amateurs du coin vous trouvent</li><li>Gratuit pour les commerces</li></ul><span class="soon">Inscription bientôt</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:#2a0806;color:#fbe0cc;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<footer>
+  <div class="wrap">
+    <span>© Piquant d'ici — répertoire indépendant, non affilié aux fabricants présentés</span>
+    <span>Prototype · données publiques relevées en décembre 2026</span>
+  </div>
+</footer>
+
+<style>
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.dtop{display:flex;gap:16px;align-items:center;padding:20px;color:#fff8ec}
+.dtop>svg{height:100px;width:auto;flex:none}
+.dtop h3{font-size:26px}
+.dtop .by{color:#fff8ec;opacity:.85;margin:4px 0 0}
+.x{margin-left:auto;align-self:flex-start;background:none;border:0;color:#fff8ec;font-size:30px;width:44px;height:44px;cursor:pointer}
+.dbody{padding:20px;display:flex;flex-direction:column;gap:14px}
+.dbody h4{margin:6px 0 0;font-size:16px}
+.rate{display:flex;gap:2px}
+.rate button{background:none;border:0;font-size:34px;line-height:1;width:44px;height:44px;cursor:pointer;color:var(--line)}
+.rate button.on{color:#e8a01c}
+.slist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.slist li{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.slist span{display:block;font-size:14px;color:var(--mute)}
+.slist a{color:var(--red);font-weight:700;white-space:nowrap}
+.order{min-height:48px;border-radius:999px;border:2px dashed var(--mute);background:none;color:var(--mute);font-weight:700;cursor:not-allowed}
+</style>
+<dialog id="dlg" aria-labelledby="dName"></dialog>
+
+<style>
+#login .dbody{padding:24px}
+#login h3{font-size:26px}
+.prov{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;width:100%}
+.prov[hidden]{display:none}
+.prov.fb{background:#1877f2;border-color:#1877f2;color:#fff}
+.lclose{min-height:44px;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer}
+</style>
+<dialog id="login" aria-labelledby="lTitle">
+  <div class="dbody">
+    <h3 id="lTitle">Connectez-vous pour noter</h3>
+    <p style="margin:0">Une connexion par personne, pour que chaque sauce ait des notes fiables. On ne publie rien en votre nom.</p>
+    <button class="prov" id="gBtn"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.1-3.8 6.5-9.4 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>Continuer avec Google</button>
+    <button class="prov fb" id="fBtn" hidden>Continuer avec Facebook</button>
+    <p class="note" id="lMsg"></p>
+    <button class="lclose" id="lClose">Plus tard</button>
+  </div>
+</dialog>
+
+<script>
+{
+/* chaque pastille : nom, couleur, description, icône (tracés SVG 24×24) et couleur du trait */
+const tastes={
+  fruite:{n:'Fruité',c:'#f28c28',d:'Mangue, ananas, bleuet : le piment rencontre le fruit.',
+    i:'<path d="M12 7.5c-3-2-8-1.2-8 4.8 0 5 3.6 9 8 8 4.4 1 8-3 8-8 0-6-5-6.8-8-4.8z"/><path d="M12 7.5c0-2 .8-3.6 2.6-4.4"/><path d="M13 5.2c1.8-1.6 4-1.4 5-.6-1 1.8-3.2 2.2-5 .6z"/>'},
+  fume:{n:'Fumé',c:'#6b3e26',d:'Chipotle, bacon, bois : profond et chaleureux.',
+    i:'<path d="M8 21c-3-3 2.6-5.2 0-9-2.4-3.6 2.4-5.6 1-9"/><path d="M15.5 21c-3-3 2.6-5.2 0-9-2.4-3.6 2.4-5.6 1-9"/>'},
+  bbq:{n:'BBQ',c:'#9b1b1b',d:'Épais, mélassé, fait pour les grillades et les côtes.',
+    i:'<path d="M3.5 10.5h17a8.5 7 0 0 1-17 0z"/><path d="M8.5 17l-2 4.5M15.5 17l2 4.5M12 17.5v4"/><path d="M9 7.5c-1-1.2 1-2 0-4M14.5 7.5c-1-1.2 1-2 0-4"/>'},
+  acide:{n:'Acide',c:'#c7d930',k:'#2a0f0a',d:'Vinaigre, lime ou cornichon en avant : vif et tranchant.',
+    i:'<path d="M3.5 15.5a8.5 8.5 0 0 0 17 0z"/><path d="M12 15.5V10M12 15.5l-4.5-3.5M12 15.5l4.5-3.5"/>'},
+  sucre:{n:'Sucré',c:'#e85d9a',d:'Miel, érable, dattes ou rhum : la douceur avant le feu.',
+    i:'<path d="M12 3c4.2 5 6.5 8.2 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 11.2 7.8 8 12 3z"/><path d="M9 14.5a3 3 0 0 0 3 3"/>'},
+  herbace:{n:'Herbacé',c:'#3f9b4a',d:'Coriandre, aneth, piments verts : vert et frais.',
+    i:'<path d="M4.5 19.5C4.5 9.5 10.5 4 20 4c0 9.5-5.5 15.5-15.5 15.5z"/><path d="M4.5 19.5 14 10M9.5 14.5h4M12 12V8.5"/>'},
+  ferment:{n:'Fermenté',c:'#6c4bb4',d:'Fermentation ou vieillissement en fût : rond, umami.',
+    i:'<circle cx="9" cy="15" r="4.5"/><circle cx="16.5" cy="7.5" r="3"/><circle cx="17" cy="17" r="2"/><circle cx="8" cy="5" r="1.4"/>'},
+  epice:{n:'Épicé',c:'#1f8a8a',d:'Cari, garam masala, cacao : un mélange d\'épices en vedette.',
+    i:'<path d="M12 3l2.4 5.8 6.1.5-4.7 4 1.5 6.2L12 16.3l-5.3 3.2 1.5-6.2-4.7-4 6.1-.5z"/><circle cx="12" cy="11.5" r="1.2"/>'},
+};
+const ico=(k,s,title)=>`<span class="ic" style="width:${s}px;height:${s}px;background:${tastes[k].c}"${title?` title="${tastes[k].n}"`:''} aria-hidden="true"><svg viewBox="0 0 24 24" stroke="${tastes[k].k||'#fff8ec'}">${tastes[k].i}</svg></span>`;
+const regions=[{id:'qc',n:'Québec'},{id:'on',n:'Ontario'},{id:'ca',n:'Ailleurs au Canada'},{id:'all',n:'Toutes les régions'}];
+/* détaillants : r = régions desservies, w = en ligne */
+const shops=[
+  {id:'metro',n:'Metro',k:'Épicerie',r:['qc','on'],m:['Firebarns']},
+  {id:'iga',n:'IGA',k:'Épicerie',r:['qc'],m:['Firebarns']},
+  {id:'maxi',n:'Maxi',k:'Épicerie',r:['qc'],m:['Firebarns']},
+  {id:'sobeys',n:'Sobeys',k:'Épicerie',r:['on','ca'],m:['Firebarns']},
+  {id:'voila',n:'Voilà par IGA / Sobeys',k:'Épicerie en ligne',r:['qc','on','ca'],w:1,u:'https://voila.ca/products/firebarns-hot-sauce-original-200-ml/1343872EA',m:['Firebarns']},
+  {id:'fbweb',n:'Boutique Firebarns',k:'Boutique du fabricant',r:['qc','on','ca'],w:1,u:'https://firebarns.com',m:['Firebarns']},
+  {id:'costco',n:'Costco Canada',k:'Entrepôt · coffret de 8',r:['qc','on','ca'],u:'https://www.costco.ca/p/-/heartbeat-hot-sauce-variety-pack-8-177-ml/4000237739',m:['Heartbeat']},
+  {id:'wholefoods',n:'Whole Foods Market',k:'Épicerie',r:['on','ca'],m:['Heartbeat']},
+  {id:'well',n:'Well.ca',k:'En ligne',r:['qc','on','ca'],w:1,u:'https://well.ca/brand/la-pimenterie.html',m:['Heartbeat','La Pimenterie']},
+  {id:'chilly',n:'Chilly Chiles',k:'Boutique de sauces piquantes',r:['qc','on','ca'],w:1,u:'https://chillychiles.com',m:['La Pimenterie','Heartbeat']},
+  {id:'bbqco',n:'BBQ & Co',k:'Boutique BBQ',r:['qc','on','ca'],w:1,u:'https://bbqandco.com/collections/la-pimenterie',m:['La Pimenterie']},
+  {id:'origine',n:'Origine QC',k:'Produits du Québec',r:['qc','on','ca'],w:1,u:'https://origineqc.ca/en/collections/la-pimenterie',m:['La Pimenterie']},
+  {id:'allard',n:'Eugène Allard',k:'Boutique gourmande',r:['qc'],u:'https://eugeneallard.com/en/products/sauce-piquante-calypso-148-ml-la-pimenterie',m:['La Pimenterie']},
+  {id:'gourmande',n:'Gourmande Boutique',k:'Boutique gourmande',r:['qc'],u:'https://gourmandeboutique.com/en/products/sauce-piquante-royal-bourbon',m:['La Pimenterie']},
+];
+const makers={
+  'La Pimenterie':{w:'Montréal (Rosemont), Québec',c:'#c8231b'},
+  'Firebarns':{w:'Québec',c:'#e8601c'},
+  'Heartbeat':{w:'Thunder Bay, Ontario',c:'#8a1538'},
+};
+/* h = piquant sur 5 ; e = piquant estimé ; d = description résumée des fiches publiques */
+const sauces=[
+  {id:'pim-royal',n:'Royal Bourbon',p:'La Pimenterie',pep:'Habanero chocolat',d:'Habanero chocolat, bourbon, dattes, cacao et épices. Profonde et complexe.',h:4,t:['epice','sucre']},
+  {id:'pim-calypso',n:'Calypso',p:'La Pimenterie',pep:'Aji lemon, scotch bonnet',d:'Ananas, gingembre et lime avec la chaleur des aji lemon et scotch bonnet.',h:3,e:1,t:['fruite','acide']},
+  {id:'pim-bollywood',n:'Bollywood',p:'La Pimenterie',pep:'Piments forts',d:'Épices au cari et noix de coco râpée.',h:2,e:1,t:['epice','sucre']},
+  {id:'pim-kimchi',n:'Kimchi Bomb',p:'La Pimenterie',pep:'Piment thaï',d:'Inspirée du kimchi : piment thaï, sirop d\'érable, ail et périlla.',h:3,e:1,t:['ferment','sucre']},
+  {id:'pim-bonmatin',n:'Bon Matin',p:'La Pimenterie',pep:'Piments forts',d:'Une sauce piquante au café, pensée pour le déjeuner.',h:2,e:1,t:['fume']},
+  {id:'fb-rhum',n:'Rhum Chipotle',p:'Firebarns',pep:'Chipotle',d:'Légèrement fumée et sucrée par le rhum. Pour les plats mexicains et les grillades.',h:2,e:1,t:['fume','sucre']},
+  {id:'fb-tequila',n:'Tequila Lime',p:'Firebarns',pep:'Piments forts',d:'Tequila et lime, pour les fruits de mer et les plats mexicains.',h:2,e:1,t:['acide','herbace']},
+  {id:'fb-scotch',n:'Scotch Bonnet',p:'Firebarns',pep:'Scotch bonnet',d:'Mélange acidulé, une touche de citron, puis la chaleur du scotch bonnet.',h:3,e:1,t:['acide','fruite']},
+  {id:'fb-sriracha',n:'Sriracha',p:'Firebarns',pep:'Jalapeño rouge',d:'Jalapeño rouge vieilli en fût, ail. Douce, pour les plats asiatiques et la mayo épicée.',h:1,t:['ferment']},
+  {id:'fb-buffalo',n:'Buffalo crémeuse',p:'Firebarns',pep:'Cayenne',d:'Cayenne et huile beurrée, finale onctueuse. Faite pour les ailes de poulet.',h:2,e:1,t:['acide']},
+  {id:'fb-southwest',n:'BBQ Southwest',p:'Firebarns',pep:'Chipotle',d:'Sauce BBQ à la bière noire et au chipotle, légèrement piquante et amère.',h:1,e:1,t:['bbq','fume']},
+  {id:'hb-red',n:'Red Habanero',p:'Heartbeat',pep:'Habanero rouge',d:'Poivron, habanero rouge, ail et lime. Leur sauce de base, polyvalente.',h:3,t:['acide','sucre']},
+  {id:'hb-jalapeno',n:'Jalapeño',p:'Heartbeat',pep:'Jalapeño, serrano',d:'Jalapeño, serrano, lime et coriandre.',h:2,t:['herbace','acide']},
+  {id:'hb-blueberry',n:'Blueberry Habanero',p:'Heartbeat',pep:'Habanero',d:'Habanero fermenté et bleuets, avec une ale aux bleuets d\'une brasserie ontarienne. Contient du gluten.',h:2,t:['fruite','ferment']},
+  {id:'hb-dill',n:'Dill Pickle Serrano',p:'Heartbeat',pep:'Serrano',d:'Le goût d\'un cornichon à l\'aneth bien aillé, avec un peu de piquant.',h:1,t:['acide','herbace']},
+  {id:'hb-mango',n:'Caribbean Mango Habanero',p:'Heartbeat',pep:'Habanero',d:'Sauce tropicale où la mangue domine. Piquant moyen.',h:3,t:['fruite','sucre']},
+  {id:'hb-inflames',n:'In Flames',p:'Heartbeat',pep:'Habanero rouge',d:'Leur habanero rouge, avec le piquant monté d\'un cran.',h:4,t:['acide']},
+  {id:'hb-meshuggah',n:'Meshuggah',p:'Heartbeat',pep:'Naga, scorpion',d:'Garam masala, gingembre, curcuma et ail grillé, avec naga et scorpion. Très forte.',h:5,e:1,t:['epice']},
+];
+/* Heartbeat note sur 10 : jalapeño 4, red habanero 5, blueberry 3, dill 2, in flames 7 → ramené sur 5 */
+const heatN=['','Doux','Moyen','Relevé','Fort','Extrême'];
+const $=s=>document.querySelector(s);
+
+/* ===== Firebase : collez ici la configuration de votre projet (Console Firebase > Paramètres du projet > Vos applications) ===== */
+const firebaseConfig={
+  apiKey:"VOTRE_API_KEY",
+  authDomain:"VOTRE_PROJET.firebaseapp.com",
+  projectId:"VOTRE_PROJET",
+  appId:"VOTRE_APP_ID"
+};
+const FACEBOOK_ACTIF=false; /* passez à true une fois Facebook activé dans Firebase Authentication */
+const FIREBASE_VERSION='10.12.2';
+/* ===================================================================================================================== */
+
+let sel=new Set(),shopF='',ratings={},myId=null,fb=null,user=null,pending=null,mine={},area='qc';
+try{area=localStorage.getItem('pdi-region')||'qc';mine=JSON.parse(localStorage.getItem('fdg-mine')||'{}')}catch(e){}
+if(!regions.some(r=>r.id===area))area='qc';
+ratings.local={...mine};
+
+const shopsFor=x=>shops.filter(s=>s.m.includes(x.p));
+const inArea=s=>area==='all'||s.r.includes(area);
+const localShops=x=>shopsFor(x).filter(inArea);
+const stores=x=>localShops(x).filter(s=>!s.w);
+const bottle=(c,t)=>`<svg viewBox="0 0 60 130" aria-hidden="true"><rect x="22" y="0" width="16" height="22" rx="3" fill="#1a1a1a"/><path d="M23 22h14l10 26v72a8 8 0 0 1-8 8H21a8 8 0 0 1-8-8V48z" fill="${c}"/><rect x="14" y="62" width="32" height="44" rx="5" fill="#fff8ec"/>${t.map((k,i)=>`<circle cx="${22+i*8}" cy="84" r="3.5" fill="${tastes[k].c}"/>`).join('')}</svg>`;
+const pst=k=>`<span class="pst">${ico(k,22)}${tastes[k].n}</span>`;
+const avg=id=>{const v=Object.values(ratings).map(r=>r[id]).filter(Boolean);return v.length?{a:v.reduce((x,y)=>x+y,0)/v.length,n:v.length}:{a:0,n:0}};
+const starTxt=a=>'★'.repeat(Math.round(a))+'☆'.repeat(5-Math.round(a));
+const R=()=>regions.find(r=>r.id===area).n;
+const W=()=>({qc:'au Québec',on:'en Ontario',ca:'ailleurs au Canada',all:'au Canada'})[area];
+
+$('#area').innerHTML=regions.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');
+$('#area').value=area;
+$('#maker').innerHTML='<option value="">Tous les fabricants</option>'+Object.keys(makers).map(m=>`<option>${m}</option>`).join('');
+$('#chips').innerHTML=Object.entries(tastes).map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="false">${ico(k,28)}${t.n}</button>`).join('');
+$('#legend').innerHTML=Object.entries(tastes).map(([k,t])=>`<div class="lg">${ico(k,56)}<div><b>${t.n}</b><span>${t.d}</span></div></div>`).join('');
+
+{const ks=Object.keys(tastes),pos=[[90,80,46],[440,75,40],[470,200,34],[75,235,38],[420,300,30],[175,295,28],[32,150,20],[170,160,22]];
+$('#heroArt').innerHTML=pos.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="${tastes[ks[i]].c}"/><g transform="translate(${p[0]-p[2]*.6} ${p[1]-p[2]*.6}) scale(${p[2]*1.2/24})" fill="none" stroke="${tastes[ks[i]].k||'#fff8ec'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${tastes[ks[i]].i}</g><text x="${p[0]}" y="${p[1]+p[2]+16}" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="13" font-weight="700" fill="#fbe0cc">${tastes[ks[i]].n}</text>`).join('')+
+`<g transform="translate(205 30) scale(2.5)"><rect x="22" y="0" width="16" height="22" rx="3" fill="#1a1a1a"/><path d="M23 22h14l10 26v72a8 8 0 0 1-8 8H21a8 8 0 0 1-8-8V48z" fill="#c8231b"/><rect x="14" y="58" width="32" height="48" rx="5" fill="#ffc21a"/><text x="30" y="76" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="5.5" fill="#2a0f0a">PIQUANT</text><text x="30" y="83" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="5.5" fill="#2a0f0a">D'ICI</text>${ks.slice(0,4).map((k,i)=>`<circle cx="${18+i*8}" cy="96" r="3" fill="${tastes[k].c}"/>`).join('')}</g>`;}
+
+function renderShops(){
+  const list=shops.filter(inArea).sort((a,b)=>(a.w||0)-(b.w||0)||a.n.localeCompare(b.n,'fr'));
+  $('#shops').innerHTML=list.map(s=>{const n=sauces.filter(x=>s.m.includes(x.p)).length;return `<div class="shop"><span class="k">${s.w?'En ligne · livre au Canada':s.k}</span><b>${s.n}</b><span>${s.w?s.k+' · ':''}${s.m.join(', ')}</span><div class="acts"><button data-shop="${s.id}">Voir ses sauces (${n})</button>${s.u?`<a href="${s.u}" target="_blank" rel="noopener">Site ↗</a>`:''}</div></div>`}).join('');
+  const hid=shops.filter(s=>!inArea(s));
+  $('#shopNote').textContent=hid.length?`${list.length} détaillants sur ${shops.length}. Non affichés ${W()} parce qu'ils n'y ont pas de magasin : ${hid.map(s=>s.n).join(', ')}. Choisissez « Toutes les régions » pour tout voir.`:`Les ${shops.length} détaillants répertoriés sont affichés.`;
+}
+
+function render(){
+  const q=$('#q').value.trim().toLowerCase(),h=+$('#heat').value,so=$('#sort').value,mk=$('#maker').value;
+  const sh=shops.find(s=>s.id===shopF);
+  let list=sauces.filter(x=>localShops(x).length&&(!h||x.h===h)&&(!mk||x.p===mk)&&[...sel].every(k=>x.t.includes(k))&&(!sh||sh.m.includes(x.p))&&(!q||(x.n+' '+x.p+' '+x.pep+' '+x.d).toLowerCase().includes(q)));
+  list.sort((a,b)=>so==='heat'?b.h-a.h:so==='mild'?a.h-b.h:so==='rating'?(avg(b.id).a-avg(a.id).a)||a.n.localeCompare(b.n,'fr'):a.n.localeCompare(b.n,'fr'));
+  $('#active').innerHTML=sh?`<span>Marques tenues par <b>${sh.n}</b></span><button id="clearShop">Retirer ce filtre ×</button>`:'';
+  $('#grid').innerHTML=list.length?list.map(x=>{const rt=avg(x.id),st=stores(x),on=localShops(x).filter(s=>s.w);return `<article class="card">
+    <div class="art" style="background:${makers[x.p].c}1f"><div class="dots">${x.t.map(k=>ico(k,30,1)).join('')}</div><span class="mk">${x.p}</span>${bottle(makers[x.p].c,x.t)}</div>
+    <div class="body">
+      <h3>${x.n}</h3><div class="by">${x.p} · ${x.pep}</div>
+      <div class="tags">${x.t.map(pst).join('')}</div>
+      <p>${x.d}</p>
+      <div class="heat">Piquant <b>${'●'.repeat(x.h)}${'○'.repeat(5-x.h)}</b> ${heatN[x.h]}${x.e?' (estimé)':''}</div>
+      <div class="stars">${rt.n?`<span class="s">${starTxt(rt.a)}</span>${rt.a.toFixed(1)} (${rt.n} vote${rt.n>1?'s':''})`:'Pas encore notée'}</div>
+      <div class="near"><b>${st.length?'En magasin : '+st.map(s=>s.n).join(', '):'Pas de magasin connu '+W()}</b>${on.length?`Aussi en ligne chez ${on.length} détaillant${on.length>1?'s':''}`:''}
+      <button class="open" data-id="${x.id}">Où l'acheter · noter</button></div>
+    </div></article>`}).join(''):`<div class="empty">Aucune sauce ne correspond ${W()}. Retirez une pastille ou changez de région.</div>`;
+  $('#kSauces').textContent=sauces.filter(x=>localShops(x).length).length;
+  $('#kMakers').textContent=Object.keys(makers).length;
+  $('#kShops').textContent=shops.filter(inArea).length;
+}
+
+function openSauce(id){
+  const x=sauces.find(s=>s.id===id),rt=avg(id),m=mine[id]||0,ls=localShops(x).sort((a,b)=>(a.w||0)-(b.w||0));
+  $('#dlg').innerHTML=`<div class="dtop" style="background:${makers[x.p].c}">${bottle(makers[x.p].c,x.t)}<div><h3 id="dName">${x.n}</h3><div class="by">${x.p} · ${makers[x.p].w}</div><div class="by">${x.pep} · ${heatN[x.h]}${x.e?' (estimé)':''}</div></div><button class="x" id="dClose" aria-label="Fermer">×</button></div>
+  <div class="dbody">
+    <div class="tags">${x.t.map(pst).join('')}</div>
+    <p style="margin:0">${x.d}</p>
+    <h4>Votre note</h4>
+    <div class="rate" role="group" aria-label="Noter sur 5">${[1,2,3,4,5].map(i=>`<button data-r="${i}" class="${i<=m?'on':''}" aria-label="${i} étoile${i>1?'s':''}">★</button>`).join('')}</div>
+    <p class="note" id="rMsg">${rt.n?`Moyenne ${rt.a.toFixed(1)} sur 5, ${rt.n} vote${rt.n>1?'s':''}.`:'Soyez le premier à la noter.'}${fb?(user?'':' Connectez-vous pour noter.'):' Votre note est gardée sur cet appareil.'}</p>
+    <h4>Où trouver ${x.p} ${W()}</h4>
+    <ul class="slist">${ls.map(s=>`<li><div><b>${s.n}</b><span>${s.w?'En ligne · '+s.k:s.k+' · certaines succursales'}</span></div>${s.u?`<a href="${s.u}" target="_blank" rel="noopener">Site ↗</a>`:''}</li>`).join('')}</ul>
+    <p class="note">Ces détaillants tiennent la marque, pas forcément cette sauce précise. Vérifiez avant de vous déplacer.</p>
+    <button class="order" disabled>Commander chez ${x.p} : bientôt</button>
+  </div>`;
+  $('#dlg').dataset.id=id;
+  if(!$('#dlg').open)$('#dlg').showModal();
+}
+
+async function rate(id,n){
+  if(fb&&!user){pending={id,n};$('#lMsg').textContent='';$('#login').showModal();return}
+  mine[id]=n;
+  try{localStorage.setItem('fdg-mine',JSON.stringify(mine))}catch(e){}
+  if(fb&&user){
+    try{
+      await fb.fs.setDoc(fb.fs.doc(fb.store,'ratings',user.uid),{r:{...mine},at:fb.fs.serverTimestamp()});
+      $('#rMsg').textContent='Merci ! Votre note est enregistrée.';
+    }catch(e){$('#rMsg').textContent="Votre note n'a pas pu être enregistrée. Réessayez dans un instant."}
+  }else{ratings.local={...mine};render();openSauce(id)}
+}
+
+async function signIn(kind){
+  if(!fb)return;
+  $('#lMsg').textContent='';
+  try{
+    const p=kind==='facebook'?new fb.au.FacebookAuthProvider():new fb.au.GoogleAuthProvider();
+    await fb.au.signInWithPopup(fb.auth,p);
+    $('#login').close();
+  }catch(e){
+    $('#lMsg').textContent=e&&e.code==='auth/popup-closed-by-user'?'Connexion annulée.':
+      e&&e.code==='auth/account-exists-with-different-credential'?'Ce courriel est déjà lié à une autre méthode de connexion. Essayez l\'autre bouton.':
+      'La connexion n\'a pas fonctionné. Réessayez.';
+  }
+}
+$('#gBtn').addEventListener('click',()=>signIn('google'));
+$('#fBtn').addEventListener('click',()=>signIn('facebook'));
+$('#lClose').addEventListener('click',()=>{pending=null;$('#login').close()});
+$('#authBtn').addEventListener('click',()=>{if(!fb)return;if(user){fb.au.signOut(fb.auth)}else{pending=null;$('#lMsg').textContent='';$('#login').showModal()}});
+
+const all=()=>{renderShops();render()};
+$('#area').addEventListener('change',e=>{area=e.target.value;shopF='';try{localStorage.setItem('pdi-region',area)}catch(_){}all()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));render()});
+['#q','#heat','#sort','#maker'].forEach(s=>$(s).addEventListener('input',render));
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.open');if(b)openSauce(b.dataset.id)});
+$('#active').addEventListener('click',e=>{if(e.target.id==='clearShop'){shopF='';render()}});
+$('#shops').addEventListener('click',e=>{const b=e.target.closest('button[data-shop]');if(!b)return;shopF=b.dataset.shop;render();$('#sauces').scrollIntoView()});
+$('#dlg').addEventListener('click',e=>{
+  if(e.target.id==='dClose'||e.target===$('#dlg')){$('#dlg').close();return}
+  const b=e.target.closest('[data-r]');if(b)rate($('#dlg').dataset.id,+b.dataset.r);
+});
+all();
+
+/* notes partagées : Firebase (Firestore + Authentication) */
+(async()=>{
+  if(firebaseConfig.apiKey.startsWith('VOTRE'))return; /* pas encore configuré : notes gardées sur l'appareil */
+  try{
+    const B=`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
+    const [a,au,fs]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+    const app=a.initializeApp(firebaseConfig);
+    fb={au,fs,auth:au.getAuth(app),store:fs.getFirestore(app)};
+    fb.auth.languageCode='fr';
+    $('#authBtn').hidden=false;
+    $('#fBtn').hidden=!FACEBOOK_ACTIF;
+    ratings={};render();
+
+    au.onAuthStateChanged(fb.auth,async u=>{
+      user=u;myId=u?u.uid:null;
+      $('#authBtn').textContent=u?'Déconnexion':'Se connecter';
+      if(!u){mine={};try{localStorage.removeItem('fdg-mine')}catch(e){}render();return}
+      /* récupère les notes de cette personne, puis applique une note en attente */
+      try{const s=await fs.getDoc(fs.doc(fb.store,'ratings',u.uid));mine=s.exists()?clean(s.data().r):{}}catch(e){}
+      render();
+      if(pending){const p=pending;pending=null;await rate(p.id,p.n);if($('#dlg').open)openSauce(p.id)}
+    });
+
+    fs.onSnapshot(fs.collection(fb.store,'ratings'),snap=>{
+      const next={};
+      snap.docs.forEach(d=>{next[d.id]=clean(d.data().r)});
+      if(myId)next[myId]={...(next[myId]||{}),...mine};
+      ratings=next;render();
+      if($('#dlg').open)openSauce($('#dlg').dataset.id);
+    },e=>console.warn('Notes indisponibles',e));
+  }catch(e){console.warn('Firebase non chargé',e);fb=null}
+})();
+function clean(r){const out={};if(r&&typeof r==='object')for(const k in r){const n=+r[k];if(Number.isInteger(n)&&n>=1&&n<=5&&sauces.some(s=>s.id===k))out[k]=n}return out}
+}
+</script>
+</body>
+</html>
